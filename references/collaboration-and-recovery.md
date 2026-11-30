@@ -1,5 +1,7 @@
 # 协作、租约与恢复
 
+本页cmux身份、握手、callback及continuing段落仅适用于已登记cmux合同；新Herdr任务使用MAC的Herdr适配。资源与科学验收规则仍共用。
+
 任务分工、握手预算归因与已验收成果收尾见[协作提效与收尾](collaboration-efficiency-and-closeout.md)。沿用下列原会话、身份与资源边界。
 
 身份不符必须 fail-closed、零发送：发送前核实当前 caller 与指定 receiver 的真实
@@ -81,6 +83,8 @@ mailbox若引用已直派任务，在独立投递清单附evidence-only duplicat
 资源按申请 → 授予 → 使用 → 排空 → 释放。共享 SQLite 队列让调度者退出后仍可恢复，真实 OS 锁保护调用和交接。过期租约不自动授予别人，先核对原进程、pending 和 lock。
 
 Word/Zotero 使用 `word-zotero` 资源：释放原生操作窗口时需原始回执证明 documents=0、windows=0、无模态、Zotero currentDoc/currentWindow=false、无 pending，且锁可实取释放。`-1743` 时文档数必须记 UNKNOWN；不能以 AX 零窗口推导零文档。未知状态可协调诊断，不能据此授予下一次文档写入。
+
+Word/Zotero 预约围绕可保存、关闭、核回的有界原生工作包；不要求把多份独立文稿及其全部内容审查固定为一张不可分割长票。候选准备、冻结副本的内容/域/媒体审查和已冻结 PDF 审读继续独立推进。真实达到原票释放条件后及时归窗，不因等待离线意见、NLM或总报告而保留桌面占用。每次细分都保留原 controller、产物SHA、原次和未知状态；已释放票不得复用，后续原生阶段须绑定合法当前预约。当前在途计划不因阅读本规则自动拆票或迁移。
 
 NLM 独立使用账号资源。只有原网络请求确实终态、子进程回收和 transport 可实取释放，才归窗。本地审读回答不占租约；服务端终态未知即隔离，不能用本地进程结束代替。所有租约与恢复说明留在任务目录，不写入公开 skill 示例。
 
