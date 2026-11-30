@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "reference_csv": {
+    "sha256": "4764a6b3b638c6dff6b9d8469dce043592099ca7081214feddde02002d474df2"
+  },
+  "reference_column": "corrected_text",
+  "expected_total_cells": 9,
+  "tables": [
+    {
+      "csv_table": "T1",
+      "caption": "Table A — Synthetic estimates",
+      "expected_rows": 5,
+      "header_rows": [
+        [
+          "Term",
+          "Synthetic model A",
+          "Synthetic model B"
+        ],
+        [
+          "Statistic",
+          "Estimate",
+          "Estimate"
+        ]
+      ],
+      "expected_cells": 6
+    },
+    {
+      "csv_table": "T2",
+      "caption": "Table B — Synthetic counts",
+      "expected_rows": 3,
+      "header_rows": [
+        [
+          "Group",
+          "Synthetic A",
+          "Synthetic B"
+        ],
+        [
+          "Quantity",
+          "Count",
+          "Count"
+        ]
+      ],
+      "expected_cells": 3
+    }
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "note": "Fabricated strings only; this is not an empirical model result."
+  }
+}

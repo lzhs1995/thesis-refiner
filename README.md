@@ -12,6 +12,19 @@ Thesis Refiner gives an AI agent a repeatable workflow for checking claims again
 
 <p align="center"><img src="assets/workflow.svg" alt="Freeze a manuscript version, review by topic in NotebookLM, verify citations locally, and review the same version again" width="960"></p>
 
+## Demo
+
+- [Quick overview (34 seconds)](https://youtu.be/SltgxIEEnI0)
+- [Walkthrough (4:16)](https://youtu.be/hlrzT_IOQVk)
+
+Local evidence tracing on a synthetic chapter, using the Codex revision produced in rehearsal. The videos retain the failed original check and show the corrected numerical check. They do not rerun a statistical model or execute NotebookLM review.
+
+Silent, edited videos with burned-in Traditional Chinese and English captions.
+
+以合成短章與 Codex 彩排修訂產物示範本地數字溯源，保留原稿的失敗檢查並展示修訂後結果；本片未重跑統計模型，也未執行 NotebookLM 複核。
+
+無聲剪輯版，附繁中／英文燒錄字幕。
+
 ## The review loop
 
 1. **Freeze a candidate.** Identify the Word manuscript, its exported PDF, source files, and hashes. Trace empirical claims to data, variables, sample definitions, model specifications, and outputs. Keep a separate backup of the research originals and work on named copies.
@@ -33,6 +46,10 @@ See [the two connected work loops](references/dual-loop-workflow.md), [review an
 | [CHANGELOG.md](CHANGELOG.md) | Version history and recorded validation boundaries |
 
 ## Three complementary projects
+
+For an existing spatial study, the optional [Spatial Reproduction Audit skill](skills/spatial-reproduction-audit/README.md) checks sample/weight ordering, estimands, custom formulas and historical evidence. Supply a private project binding and let your agent read its `SKILL.md` directly. It reuses authorized project scripts; it does not install a model runner or change an active manuscript task.
+
+For census and statistical-yearbook sourcing, the optional [Census Source Trace skill](skills/census-source-trace/README.md) guides source location, verified-download reuse, and page/cell, unit, year, geography and definition records. It separates candidate review from formal research adoption and uses your existing authorized tools. One Codex offline synthetic-fixture exercise is recorded; it was not a blind test and does not establish live acquisition or Claude/Gemini runtime.
 
 | Project | Use it for | When it is needed here |
 | --- | --- | --- |

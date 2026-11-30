@@ -11,8 +11,9 @@ metadata:
 
 ## NLM 联网最高优先级：专属路线硬前提
 
-任何 NLM 联网操作必须满足用户指定的专属代理路线。调用前执行
-[强制 hook 与固定政策检查](references/nlm-network-hook.md)，执行器发送前再次核验。
+任何 NLM 联网操作必须满足用户指定的专属代理路线。调用前核对固定政策和实际路线，
+执行器发送前再次核验。安装或恢复[客户端全局 hook](references/nlm-network-hook.md)
+需要用户对此操作的单独授权；升级技能、恢复会话或发现客户端版本差异时均不得自动安装或恢复，用户已撤销全局 hook 时严禁自动重装并保持原配置不动。
 政策缺失、代理或节点不符、路线证据不足一律禁止调用，不得直连或回退其他节点。
 本机实际路线从安装时固定的私有政策读取；任务不能自行选择替代政策。
 HTTP 200、端口可连和历史成功均不代替此条件。此要求优先于以下可选工具选择。
@@ -45,13 +46,14 @@ SDK／CLI 或执行包装进入专属入口与路线检查；测试若真正调�
 - NLM阶段：[完整审查与额度](references/nlm-review-and-budget.md)。
 - 新任务可选 [有界 SDK 入口与依赖绑定](references/nlm-sdk-adapter.md)；仅已确认来源和持久会话，保留原账号队列与预算，不切换同名 MCP 或在途控制器。
   任一新SDK入口须沿领域NLM路线门槛：不能只核代理端口；prepare和发送前核实际监听进程、固定路线及连接所用节点，缺证据在发送前拒绝。本机节点与凭据只写私有任务绑定。
-  [NLM 专属强制 hook](references/nlm-network-hook.md)须由客户端固定政策与哈希：未绑定的 MCP/CLI/SDK 网络调用拒绝；只放行已钉入口，入口再次核验专属路线。读取技能或安装文件不等于客户端已加载 hook。
+  所有 NLM 网络请求均须经过绑定入口的专属路线核验；仅在用户单独授权并启用[客户端 hook](references/nlm-network-hook.md)时，才由客户端固定政策与哈希拒绝未绑定的网络入口（未获授权或用户已撤销全局 hook 时严禁自动安装或重装）。读取技能或安装文件不等于客户端已加载 hook。
   若任务已绑定有界执行扩展，继续其240秒总期限、90秒无进展规则及原预算；
   不把超时当服务端取消，也不重复询问已有作废许可。
 - Word原生检查使用已绑定的officecli-word-revision；保留引文域、
   修订、公式、表格与图像，实际保存重开及PDF检查分别留证。
 - 故障与接管：读[协作与恢复](references/collaboration-and-recovery.md)。
 - 跨章统稿：[证据复用与总稿绑定](references/evidence-reuse-and-integration.md)。
+- 空间复现与普查溯源：选读[空间复现审计技能](skills/spatial-reproduction-audit/SKILL.md)与[人口普查来源追溯技能](skills/census-source-trace/SKILL.md)；项目绑定留在包外，离线校验与实际重放沿原分析脚本及授权。
 - 交付链接：[交付清单](references/delivery-manifest.md)。
 - PPT：[制作与审校](references/ppt-production-and-review.md)；
   音频：[音频概览与验收](references/nlm-audio-overview.md)。

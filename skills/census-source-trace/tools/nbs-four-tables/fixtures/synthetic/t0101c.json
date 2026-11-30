@@ -1,0 +1,11 @@
+{
+  "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/5rp/html/t0101c.htm",
+  "final_url": "https://www.stats.gov.cn/sj/pcsj/rkpc/5rp/html/t0101c.htm",
+  "status": 200,
+  "retrieved_utc": "2000-01-01T00:00:00+00:00",
+  "bytes": 1313,
+  "sha256": "b0f7c9d216d89a889bbdb480ece6719a44ab125295ee8f4b5c2d239619358b48",
+  "year": 2000,
+  "fixture_only": true,
+  "notice": "SYNTHETIC: invented counts, simulated URLs/time/status; not a download receipt."
+}
