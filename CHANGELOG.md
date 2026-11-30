@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Require separate, explicit user authorization before installing or restoring any client-wide NotebookLM `PreToolUse` hook, and forbid automatically reinstalling a revoked global NLM hook while keeping the approved route check mandatory in bound NLM entries.
 - Preserve Teng source citation tables and raw fragments from the selected answer chunk, including multiple and nested tables constrained to their parent ranges; reject malformed shapes or citation identity mismatches.
 - Keep the original request conversation ID separate from the wire stream identifier in the ordinary SDK entry. Existing task bindings and archived responses remain unchanged.
 - Publish the bounded two-query NotebookLM pair controller, portable spatial-reproduction and census-source-trace skills, and offline validators.

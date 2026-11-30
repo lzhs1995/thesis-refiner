@@ -141,9 +141,11 @@ rtk proxy /absolute/pinned/python -BE /absolute/release/source/scripts/nlm_sdk_e
 checks with a 30-second local preflight timer; it freezes code/config pins without
 query, origin HTTP or budget writes. It does make a credential-free CONNECT/TLS
 observation, so `PREPARED.json` correctly records `no_network: false`.
-The [mandatory network hook](nlm-network-hook.md) and the entry both require the
+The pinned SDK entry (and, only when separately authorized by the user, the
+[optional client network guard](nlm-network-hook.md)) requires the
 maintainer-pinned `route_policy`; a task cannot authorize a different route by
-supplying its own binding. The required private `route_binding` uses
+supplying its own binding, and neither skill upgrades nor session recovery may
+automatically install or restore a revoked client-wide hook. The required private `route_binding` uses
 `nlm-fixed-proxy-route-v1`: exact proxy URL and two NotebookLM hosts, pinned local
 proxy configuration, listener object, process PID/birth/command, control socket
 identity, and the fixed terminal/dialer nodes with hashes of their private

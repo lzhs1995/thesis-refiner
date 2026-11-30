@@ -1,4 +1,4 @@
-# Mandatory NotebookLM network boundary
+# NotebookLM network route boundary and optional client guard
 
 Use the task's expressly approved domain route. Missing, changed or unproved
 route evidence must stop a new NLM call before credentials or query are sent.
@@ -6,8 +6,11 @@ Do not substitute a proxy port, an exit label or a historical successful query
 for the approved route. Keep machine node names, configuration paths and
 credentials in the local policy, never in this public repository.
 
-`scripts/nlm_network_guard.py` is a PreToolUse command hook for the observed
-Claude/Codex JSON protocol. It recognizes direct NLM MCP names, NLM CLI/SDK/HTTP
+`scripts/nlm_network_guard.py` is an optional PreToolUse command hook for the observed
+Claude/Codex JSON protocol when the user has explicitly authorized installing a
+client-wide hook. Installing or restoring any global NLM hook requires separate,
+explicit user authorization; when the user has revoked the global NLM hook, never
+automatically reinstall or restore it. When enabled, it recognizes direct NLM MCP names, NLM CLI/SDK/HTTP
 execution, shell wrappers, literal nested `functions.exec` commands, and bounded
 local wrapper sources. Direct NLM MCP operations (including remote list/status)
 are denied: their actual server transport has not been bound to this policy.
@@ -15,14 +18,23 @@ Direct CLI/SDK scripts are denied too. Use the exact pinned SDK `prepare`/`run`
 entry; a direct `transport` invocation is not an alternative.
 
 The hook does no network I/O. For a permitted entry it validates the registered
-policy, Python, code pins, task route and proxy. The entry repeats actor/source/
+policy, Python, code pins, task route and proxy. Regardless of whether a client
+hook is installed, the pinned entry itself repeats actor/source/
 account/queue validation and obtains fresh route evidence at preparation,
 admission and immediately before sending. See [SDK binding](nlm-sdk-adapter.md).
 Policy identity, live TLS chain and the provider's service-region acceptance
 are three different facts. Neither a hook allow nor a TLS observation is an NLM
 query PASS.
 
-## Installation contract
+## Route policy and client installation
+
+The approved route and the entry's before-send checks apply to every NLM
+network request. Installing or restoring a client-wide PreToolUse hook
+requires separate, explicit user authorization for that client. A release
+upgrade, a resumed session, or a mismatch between clients does not grant
+that authorization. When a user has revoked it, never automatically reinstall
+or restore the global hook; leave the hook configuration alone until the user
+explicitly authorizes a change.
 
 The maintainer creates a private policy using
 [the schema example](../adapters/nlm-network-policy.example.json). `code_pins`
@@ -47,7 +59,9 @@ policy fails. Protect the release, authority, policy and client registration
 with the maintainer's normal file controls. This is not a security boundary
 against an actor able to rewrite those trusted files or disable client hooks.
 
-Add this command under `PreToolUse`, matcher `*`, preserving all existing hooks:
+Only for an explicitly user-authorized client installation (never automatically
+after revocation), add this command under `PreToolUse`, matcher `*`, preserving
+all existing hooks:
 
 ```text
 /absolute/pinned/python -BE /absolute/release/source/scripts/nlm_network_guard.py --policy /absolute/private-policy/NLM-ROUTE-POLICY.json --policy-sha256 ACTUAL_SHA256
