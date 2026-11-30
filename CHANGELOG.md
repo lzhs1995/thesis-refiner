@@ -1,5 +1,8 @@
 ## Unreleased
 
+- Preserve Teng source citation tables and raw fragments from the selected answer chunk, including multiple and nested tables constrained to their parent ranges; reject malformed shapes or citation identity mismatches.
+- Keep the original request conversation ID separate from the wire stream identifier in the ordinary SDK entry. Existing task bindings and archived responses remain unchanged.
+- Publish the bounded two-query NotebookLM pair controller, portable spatial-reproduction and census-source-trace skills, and offline validators.
 - Add a separate exact-SHA Codex discovery-alias preview/apply path. A symlinked shared canonical entry is supported without copying a release or changing the immutable full-source installer contract.
 - Reject symlinked alias files, including dangling links, during preview and the locked apply preflight before creating a mutation journal.
 - Recheck alias identity, canonical resolution and approved plan under the installer lock; retain the original alias and report post-commit uncertainty without automatic retry or rollback. Active-client adoption and in-flight source retention remain separate checks.
