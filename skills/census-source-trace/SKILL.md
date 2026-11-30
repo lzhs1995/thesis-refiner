@@ -42,3 +42,7 @@ A candidate becomes an accepted observation only when required source, definitio
 Save a source register, candidate records, conflicts/missing definitions and the receipt/cache references in a new project output or the established append-only workflow. Report requested versus acquired tables, verified versus unresolved observations, reuse/new-download counts and remaining blockers with clear denominators. Claim only checks actually performed.
 
 The historical basis and remaining capability limits are in [validation-boundaries](references/validation-boundaries.md). Package checks, client loading, live acquisition and formal research adoption are distinct evidence levels.
+
+## Executable offline validation
+
+For an already downloaded NBS 2000 census four-table set, use [the local HTML validator](tools/nbs-four-tables/README.md) ([繁體中文](tools/nbs-four-tables/README.zh-TW.md)). It takes explicit source, region and output paths; validates receipt agreement, table hierarchy and population sums; and makes no network request. The supplied fixture is synthetic. Matching local hashes is not source authentication, and the tool does not establish geographic comparability.

@@ -32,3 +32,7 @@ Produce these small artifacts in the project's specified audit output directory:
 Use `PASS`, `DIFFERENT`, `UNVERIFIED`, or `NOT_APPLICABLE` per comparison; never replace unknowns with zeros. Report execution completion, historical numeric agreement and scientific adequacy separately. Manuscript edits must preserve the estimate's units, uncertainty and causal limits. Installation, actual client reading, model execution and UI verification each need their own evidence.
 
 For direct use in Codex, Claude Code or another agent, see [README.md](README.md). This candidate's validation describes packaging only; it does not certify a general model execution product.
+
+## Executable manuscript cell check
+
+For a clean DOCX with top-level captioned tables and a separately prepared reference CSV, use [the table cell checker](tools/docx-table-checker/README.md) ([繁體中文](tools/docx-table-checker/README.zh-TW.md)). It requires explicit document, config, reference and new output paths, and checks literal cells with table/header identity. It is not a model runner or Word/PDF rendering test. Examples are synthetic; keep private receipts outside the skill package. Malformed config roots can exit nonzero without a JSON receipt.

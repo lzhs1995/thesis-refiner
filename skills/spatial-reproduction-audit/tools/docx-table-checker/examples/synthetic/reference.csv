@@ -1,0 +1,10 @@
+table,paper_row,paper_col,corrected_text
+T1,4,1,alpha
+T1,4,2,1.250*
+T1,4,3,-0.500
+T1,5,1,標籤 beta
+T1,5,2,(0.125)
+T1,5,3,(0.250)
+T2,3,1,N
+T2,3,2,8
+T2,3,3,8
