@@ -15,7 +15,7 @@ English · [繁體中文](README.zh-TW.md)
 
 [Watch the demo](#demo) · [Get started](#start) · [What it does not do](#boundaries) · [Check it](#check)
 
-<img src="assets/hero.svg" alt="Diagram of the review loop: 01 freeze a candidate (DOCX + PDF), 02 review by topic in NotebookLM, 03 verify text and tables locally, 04 review the same frozen PDF, 05 deliver the files and records; two complete rounds in independent conversations" width="960">
+<img src="https://raw.githubusercontent.com/lzhs1995/thesis-refiner/65ba3a71b6a117c77dbeac972cb6273c26c63933/assets/hero.svg" alt="Diagram of the review loop: 01 freeze a candidate (DOCX + PDF), 02 review by topic in NotebookLM, 03 verify text and tables locally, 04 review the same frozen PDF, 05 deliver the files and records; two complete rounds in independent conversations" width="960">
 
 <sub>Schematic of the review loop. It contains no manuscript data.</sub>
 
