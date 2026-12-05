@@ -1,29 +1,69 @@
-<p align="center"><img src="assets/logo.svg" alt="Thesis Refiner" width="900"></p>
+<div align="center">
+
+<img src="assets/logo.svg" alt="Thesis Refiner" width="720">
 
 # Thesis Refiner
 
-**Refine an empirical thesis with traceable evidence, targeted NotebookLM review, and local verification.**
+**Gives AI agents a repeatable workflow to trace thesis claims to data, review a frozen PDF with NotebookLM, and verify the results locally.**
 
-[繁體中文](README.zh-TW.md) · [Agent quickstart](docs/agent-quickstart.md) · [Workflow rules](SKILL.md) · [Maintenance history](docs/MAINTENANCE-NOTES.md)
+[![Offline contracts](https://github.com/lzhs1995/thesis-refiner/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/lzhs1995/thesis-refiner/actions/workflows/test.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-39744b)](https://github.com/lzhs1995/thesis-refiner/blob/main/LICENSE)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-356484)
+![POSIX with fcntl](https://img.shields.io/badge/POSIX-fcntl-555)
+
+English · [繁體中文](README.zh-TW.md)
+
+[Watch the demo](#demo) · [Get started](#start) · [What it does not do](#boundaries) · [Check it](#check)
+
+<img src="https://raw.githubusercontent.com/lzhs1995/thesis-refiner/65ba3a71b6a117c77dbeac972cb6273c26c63933/assets/hero.svg" alt="Diagram of the review loop: 01 freeze a candidate (DOCX + PDF), 02 review by topic in NotebookLM, 03 verify text and tables locally, 04 review the same frozen PDF, 05 deliver the files and records; two complete rounds in independent conversations" width="960">
+
+<sub>Schematic of the review loop. It contains no manuscript data.</sub>
+
+</div>
 
 **Before online review:** NotebookLM requires a Google account and this workflow uploads manuscript sources to Google. Confirm that the material may be uploaded, including any unpublished or restricted research data. You can try the local checks without a Google account. See [Security and data handling](SECURITY.md).
 
 Thesis Refiner gives an AI agent a repeatable workflow for checking claims against data and analysis, revising a manuscript, reviewing a frozen PDF, and assembling a verifiable delivery. The agent does the research and writing; scripts check file identity, evidence contracts, budgets, review records, and delivery consistency. A valid record does not establish that a scientific claim is correct.
 
-<p align="center"><img src="assets/workflow.svg" alt="Freeze a manuscript version, review by topic in NotebookLM, verify citations locally, and review the same version again" width="960"></p>
-
 ## Demo
 
-- [Quick overview (34 seconds)](https://youtu.be/SltgxIEEnI0)
-- [Walkthrough (4:16)](https://youtu.be/hlrzT_IOQVk)
+<a href="https://www.youtube.com/watch?v=SltgxIEEnI0"><img src="https://i.ytimg.com/vi/SltgxIEEnI0/maxresdefault.jpg" alt="Trace the numbers" width="400"></a> <a href="https://www.youtube.com/watch?v=hlrzT_IOQVk"><img src="https://i.ytimg.com/vi/hlrzT_IOQVk/maxresdefault.jpg" alt="Evidence-tracing walkthrough" width="400"></a>
+<br><sub>Trace the numbers (0:34) · Evidence-tracing walkthrough (4:16) · English / 繁體中文 captions · synthetic chapter</sub>
 
-Local evidence tracing on a synthetic chapter, using the Codex revision produced in rehearsal. The videos retain the failed original check and show the corrected numerical check. They do not rerun a statistical model or execute NotebookLM review.
+Local evidence tracing on a synthetic chapter, using the Codex revision produced in rehearsal. The videos retain the failed original check and show the corrected numerical check. They do not rerun a statistical model or execute NotebookLM review. Both videos are silent and edited, with burned-in Traditional Chinese and English captions.
 
-Silent, edited videos with burned-in Traditional Chinese and English captions.
+## Why use it
 
-以合成短章與 Codex 彩排修訂產物示範本地數字溯源，保留原稿的失敗檢查並展示修訂後結果；本片未重跑統計模型，也未執行 NotebookLM 複核。
+| Without it | With Thesis Refiner |
+| --- | --- |
+| A number in the manuscript does not match the analysis output it came from. | Each empirical claim is traced to its data, variables, sample definition, model specification and output before review. |
+| A model says it read the whole PDF, and you cannot tell what it covered. | Titles, HTTP 200, a completed stream or a model's own claim do not count. Final acceptance needs two complete rounds on the same frozen PDF in independent conversations. |
+| Review comments mix real problems with model mistakes. | Each finding is matched to the frozen document and sorted into a real manuscript problem, a model mistake, content correctly kept, or a coverage gap. |
 
-無聲剪輯版，附繁中／英文燒錄字幕。
+<a id="start"></a>
+
+## Get started
+
+**Ask your agent**
+
+> I cloned thesis-refiner to /path/to/thesis-refiner. Read its SKILL.md and docs/agent-quickstart.md. Then make a bounded local inventory of my private task directory /path/to/task and tell me what you would check before any NotebookLM request.
+
+Give the agent the absolute path to the checkout's [SKILL.md](SKILL.md); the [agent quickstart](docs/agent-quickstart.md) covers the first session. Keep the manuscript, evidence, and checkpoints in a separate private task directory, and finish the local inventory before admitting online requests.
+
+**Run the offline tests** (POSIX systems with `fcntl`; not native Windows)
+
+```bash
+git clone https://github.com/lzhs1995/thesis-refiner.git && cd thesis-refiner
+python3 -m venv .venv && . .venv/bin/activate
+python -m pip install -r requirements-test.txt
+python -B -m unittest discover -s tests -v
+```
+
+This is the command CI runs on `main`, with Python 3.10 and 3.12 and Node.js 22; some tests call `node` to run hooks. Dependency installation uses the package index; the tests do not submit NotebookLM queries. Cross-repository integration tests are skipped unless a compatible multi-agent-collaboration checkout sits next to this one, or `COLLABORATION_BROKER` points to its `scripts/resource_broker.py`.
+
+To reproduce the runtime baseline reviewed for the 2026-11-10 documentation instead, run `git checkout --detach c2e14fc86aa51a1efa6cee98fc0c802a02850bba` after `cd thesis-refiner`. That checkout predates the NotebookLM SDK transport (#60) and the two optional skills (#66, #69). It has the earlier README, so keep this guide open separately.
+
+The complete test command requires a POSIX environment with `fcntl`: installation tests exercise real file locking. Native Windows is not supported by this full suite; changing the virtual-environment activation command does not remove that requirement. These tests also do not establish native Word automation or live NotebookLM transport readiness.
 
 ## The review loop
 
@@ -42,6 +82,7 @@ See [the two connected work loops](references/dual-loop-workflow.md), [review an
 | [SKILL.md](SKILL.md) and [references](references/) | Task rules for empirical tracing, revision, review, and recovery |
 | [scripts](scripts/) and [schemas](schemas/) | Local validation, task checkpoints, account-budget controls, and delivery checks |
 | [tests](tests/) | Synthetic offline contract tests, including local loopback TLS probes |
+| [skills](https://github.com/lzhs1995/thesis-refiner/tree/main/skills) | Optional Spatial Reproduction Audit and Census Source Trace skills, each with offline tools and synthetic fixtures |
 | [adapters](adapters/) and [hooks](hooks/) | Integration material requiring explicit client configuration and validation |
 | [CHANGELOG.md](CHANGELOG.md) | Version history and recorded validation boundaries |
 
@@ -59,25 +100,17 @@ For census and statistical-yearbook sourcing, the optional [Census Source Trace 
 
 Each project has its own installation and can serve its own documented tasks. You do not need all three to start offline. Combining them requires compatible versions and actual tool configuration; installing one does not install or activate the others. Statistical execution remains with the appropriate analysis tools. Live NotebookLM work also needs an existing authenticated account and a configured transport. Word and Zotero must be available separately for native operations.
 
-## Try it locally
+<a id="boundaries"></a>
 
-The commands below pin the reviewed runtime baseline [`c2e14fc`](https://github.com/lzhs1995/thesis-refiner/commit/c2e14fc86aa51a1efa6cee98fc0c802a02850bba). They reproduce that runtime source, **not this new documentation edition or the SDK development candidate**. Keep this guide open separately; the pinned checkout has the earlier README.
+## What it does not do
 
-For the offline suite, use **Python 3.10+**, **Node.js 18+**, Git, and an isolated Python environment. Dependency installation uses the package index; the tests do not submit NotebookLM queries. Some integration tests require a compatible collaboration checkout and are skipped when it is absent.
-
-```bash
-git clone https://github.com/lzhs1995/thesis-refiner.git
-cd thesis-refiner
-git checkout --detach c2e14fc86aa51a1efa6cee98fc0c802a02850bba
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements-test.txt
-python -B -m unittest discover -s tests -v
-```
-
-The complete test command requires a POSIX environment with `fcntl`: installation tests exercise real file locking. Native Windows is not supported by this full suite; changing the virtual-environment activation command does not remove that requirement. These tests also do not establish native Word automation or live NotebookLM transport readiness.
-
-To begin an agent-assisted review, read [the agent quickstart](docs/agent-quickstart.md) and give the agent the absolute path to this checkout's `SKILL.md`. Use a separate private task directory for the manuscript, evidence, and checkpoints. Start with a bounded local inventory before admitting online requests.
+- It does not decide whether a scientific claim is correct. A valid record does not establish that.
+- The tests and demo videos do not rerun a statistical model. Statistical execution stays with your analysis tools.
+- The offline tests do not establish native Word automation or a working live NotebookLM transport.
+- Reading this repository gives no agent a live browser, Word session, account, or permission.
+- The installer does not install dependencies, register hooks, restart clients, switch global discovery aliases, or migrate a running controller.
+- After an unknown remote result it does not retry blindly or resend the same request through a different SDK.
+- The full test suite and the installer do not support native Windows.
 
 ## Optional installation
 
@@ -89,7 +122,7 @@ python -B scripts/install.py --canonical /absolute/releases/thesis-refiner-VERSI
 python -B scripts/install.py --canonical /absolute/releases/thesis-refiner-VERSION/source --codex-adapter /absolute/releases/thesis-refiner-VERSION/adapter --apply
 ```
 
-Different existing maintained bytes are refused; identical reinstalls are allowed. Keep old tasks on their original source and adapter paths. This installer does not seal a complete repository, switch global discovery aliases, install dependencies, register hooks, restart clients, or migrate a running controller. The maintained-file installer does not copy a complete documentation tree. This new guide and its assets are not present in the pinned older checkout. For an immutable deployment, separately freeze and verify the complete source manifest. See [installation and runtime validation](references/runtime-validation.md).
+Different existing maintained bytes are refused; identical reinstalls are allowed. Keep old tasks on their original source and adapter paths. This installer does not seal a complete repository, switch global discovery aliases, install dependencies, register hooks, restart clients, or migrate a running controller. The maintained-file installer does not copy a complete documentation tree. This guide and its assets are not present in the pinned older checkout. For an immutable deployment, separately freeze and verify the complete source manifest. See [installation and runtime validation](references/runtime-validation.md).
 
 ## Agents and tools
 
@@ -99,18 +132,55 @@ Preserve each active task's pinned controller and original attempts. An unknown 
 
 ## Main and development status
 
-Status recorded on **2026-11-10**:
+Status recorded on **2026-12-05** from the GitHub repository:
 
 | Source | Status | What to expect |
 | --- | --- | --- |
-| [Main runtime baseline](https://github.com/lzhs1995/thesis-refiner/commit/c2e14fc86aa51a1efa6cee98fc0c802a02850bba) | Pinned for the trial above | Existing workflow and local tools; skill version `2026.10.24.1` |
-| [Herdr feature branch](https://github.com/lzhs1995/thesis-refiner/tree/feature/nested-chapter-workflow-s40-20261104) | Separate development line | Additional collaboration workflow; not included by checking out the baseline |
-| [Draft SDK PR #60](https://github.com/lzhs1995/thesis-refiner/pull/60) | Candidate against the Herdr branch | Optional SDK work; not a released main feature or a verified full CLI/MCP integration |
+| [`main`](https://github.com/lzhs1995/thesis-refiner/tree/main) at `4f78a2e` (2026-11-30) | Offline contracts CI passing; not yet released | Skill version `2026.11.02-herdr.1`. [#70](https://github.com/lzhs1995/thesis-refiner/pull/70) brought the chapter-team work of #55 and #56 onto `main`, including the task-bound NotebookLM SDK transport from #60. #66 and #69 added the optional spatial and census skills with offline validators; #63 keeps existing tasks on a pinned legacy entry under mandatory NotebookLM routing. See `Unreleased` in [CHANGELOG.md](CHANGELOG.md). |
+| [Release `v2026.10.24.1`](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.24.1) (`a10b25c`, 2026-10-23) | Latest GitHub release | Skill version `2026.10.24.1` |
+| [`c2e14fc`](https://github.com/lzhs1995/thesis-refiner/commit/c2e14fc86aa51a1efa6cee98fc0c802a02850bba) (2026-10-24) | Runtime baseline reviewed for the 2026-11-10 documentation | Two commits after the release tag; skill version `2026.10.24.1` |
 
-See [development status](docs/development-status.md) for exact revisions, test observations and remaining limits. Choose a reviewed version explicitly; a branch name or readable document does not switch an active task's tools.
+[Development status](docs/development-status.md) is the dated 2026-11-10 snapshot, with exact SDK revisions, test observations and remaining limits; its PR #60 status predates the merge. Choose a reviewed version explicitly; a branch name or readable document does not switch an active task's tools.
+
+<a id="check"></a>
+
+## Check it
+
+The `Offline contracts` workflow runs three jobs on every push and pull request:
+
+```bash
+# main suite (Python 3.10 and 3.12, Node.js 22)
+python -m pip install -r requirements-test.txt
+python -B -m unittest discover -s tests -v
+# SDK transport (Python 3.12)
+python -m pip install -r requirements-sdk-test.txt
+python -BE -m unittest discover -s tests -p 'test_nlm_sdk*.py' -v
+# two-query pair controller (Python 3.11 and 3.12)
+python -BE tests/run_pair_offline.py
+```
+
+The main suite ends like this. The numbers come from the CI run on `4f78a2e` with Python 3.12; the count and skips differ by Python version and by which optional checkouts are present.
+
+```text
+Ran 425 tests in 6.820s
+
+OK (skipped=64)
+```
+
+The pair controller prints a JSON summary with `"status": "PASS_PAIR_OFFLINE"`.
 
 ## Development and evidence
 
 Keep real manuscripts, credentials, account identifiers, raw sessions, and machine-specific acceptance records in private task directories. See [SECURITY.md](SECURITY.md) for data handling and vulnerability reporting. Public fixtures are synthetic and confer no manuscript acceptance credit. Run tests appropriate to a change; report skipped cross-repository tests and native checks separately.
 
 The former README is preserved in [Maintenance notes](docs/MAINTENANCE-NOTES.md), with its relative links adjusted for that location. It records historical versions and task-specific observations; it is not an automatic release selector. Use [CHANGELOG.md](CHANGELOG.md), the source you actually checked out, and the current task's pinned evidence together.
+
+## Related projects
+
+- [OfficeCLI Academic Word](https://github.com/lzhs1995/officecli-word-revision): academic Word revisions, thesis formatting checks, and Zotero field preservation.
+- [Multi-Agent Collaboration](https://github.com/lzhs1995/multi-agent-collaboration): evidence-bound handoffs between Codex and Claude Code in macOS terminals.
+- [Yang PPT Framework](https://github.com/lzhs1995/yang-ppt-framework): an agent skill for academic framework diagrams and native PowerPoint box-and-line layouts.
+- [Academic LLM Wiki](https://github.com/lzhs1995/academic-llm-wiki): an Obsidian research vault shared by several agents, with citation and link validators.
+- [RUC-thesisdown](https://github.com/lzhs1995/RUC-thesisdown): a planned RUC bookdown thesis template; no template source yet.
+
+[MIT License](https://github.com/lzhs1995/thesis-refiner/blob/main/LICENSE) · © 2026 lzhs1995 and contributors

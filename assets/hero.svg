@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="485" viewBox="0 0 1200 485" role="img" aria-labelledby="title desc">
+  <title id="title">Thesis Refiner: from a frozen candidate to a verifiable delivery</title>
+  <desc id="desc">Freeze the manuscript, review it by topic, verify the findings locally, independently review the same frozen PDF in two complete rounds, and deliver evidence. A changed manuscript must be bound again. A separate command runs the local POSIX test suite.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #18372e; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .head { font-weight: 700; font-size: 25px; }
+    .detail { font-size: 19px; fill: #355a4f; }
+    .num { font-size: 20px; font-weight: 650; fill: #086147; }
+  </style>
+  <rect width="1200" height="485" fill="#f5faf7"/>
+  <rect x=".8" y=".8" width="1198.4" height="483.4" stroke="#92ada2" stroke-width="1.6" fill="none"/>
+  <text x="36" y="48" font-size="22" font-weight="650" fill="#086147">Thesis Refiner</text>
+  <text x="33" y="106" font-size="46" font-weight="750">The review loop</text>
+  <text x="1165" y="49" text-anchor="end" class="detail" lang="zh-CN">示意图 · 合成数据</text>
+  <g stroke="#83ac9a" stroke-width="1.5" fill="#ffffff">
+    <rect x="34" y="148" width="203" height="170" rx="8"/>
+    <rect x="265" y="148" width="203" height="170" rx="8"/>
+    <rect x="496" y="148" width="203" height="170" rx="8"/>
+    <rect x="727" y="148" width="203" height="170" rx="8" fill="#e0f4e9"/>
+    <rect x="958" y="148" width="208" height="170" rx="8"/>
+  </g>
+  <g fill="none" stroke="#167156" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M242 231h16m-5-5 5 5-5 5 M473 231h16m-5-5 5 5-5 5 M704 231h16m-5-5 5 5-5 5 M935 231h16m-5-5 5 5-5 5"/>
+  </g>
+  <g class="num mono"><text x="52" y="181">01</text><text x="283" y="181">02</text><text x="514" y="181">03</text><text x="745" y="181">04</text><text x="976" y="181">05</text></g>
+  <g class="head">
+    <text x="52" y="223">Freeze a</text><text x="52" y="253">candidate</text>
+    <text x="283" y="223">Review</text><text x="283" y="253">by topic</text>
+    <text x="514" y="223">Verify</text><text x="514" y="253">locally</text>
+    <text x="745" y="223">Review the</text><text x="745" y="253">same version</text>
+    <text x="976" y="223">Deliver</text><text x="976" y="253">the evidence</text>
+  </g>
+  <g class="detail">
+    <text x="52" y="293">DOCX + PDF</text><text x="283" y="293">NotebookLM</text><text x="514" y="293">Text and tables</text>
+    <text x="745" y="293">Same frozen PDF</text><text x="976" y="293">Files and records</text>
+  </g>
+  <path d="M829 318v23H361" fill="none" stroke="#167156" stroke-width="2"/>
+  <circle cx="361" cy="341" r="4" fill="#167156"/>
+  <text x="361" y="374" font-size="21" font-weight="600">Two complete rounds in independent conversations.</text>
+  <rect x="1.5" y="402" width="1197" height="81.5" fill="#153d31"/>
+  <text x="36" y="451" style="fill:#e2f4e7" font-size="22" font-weight="650">Local tests · POSIX</text>
+  <path d="M278 424v35" stroke="#779e8b" stroke-width="2"/>
+  <text x="311" y="452" class="mono" style="fill:#ffffff" font-size="25">python -B -m unittest discover -s tests -v</text>
+</svg>
