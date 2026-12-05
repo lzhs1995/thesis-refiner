@@ -1,16 +1,71 @@
-<p align="center"><img src="assets/logo.svg" alt="Thesis Refiner 論文精煉助手" width="900"></p>
+<div align="center">
+
+<img src="assets/logo.svg" alt="Thesis Refiner 論文精煉助手" width="720">
 
 # Thesis Refiner · 論文精煉助手
 
-**以可追溯的證據、NotebookLM 專題審閱與本地核驗，逐步精煉實證論文。**
+**讓 AI agent 以可重複的流程，把論文主張對回資料、用 NotebookLM 審閱凍結的 PDF，再於本地核驗結果。**
 
-[English](README.md) · [Agent 快速上手](docs/agent-quickstart.md) · [工作流程規則](SKILL.md) · [維護歷史](docs/MAINTENANCE-NOTES.md)
+[![Offline contracts](https://github.com/lzhs1995/thesis-refiner/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/lzhs1995/thesis-refiner/actions/workflows/test.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-39744b)](https://github.com/lzhs1995/thesis-refiner/blob/main/LICENSE)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-356484)
+![POSIX with fcntl](https://img.shields.io/badge/POSIX-fcntl-555)
+
+[English](README.md) · 繁體中文
+
+[觀看示範](#demo) · [開始使用](#start) · [不做什麼](#boundaries) · [自我檢查](#check)
+
+<img src="assets/workflow.svg" alt="凍結文稿版本、NotebookLM 專題審閱、本地引用核驗，再對同一版本複審" width="960">
+
+<sub>審閱流程示意圖，不含任何文稿資料。</sub>
+
+</div>
 
 **線上審閱前：** NotebookLM 需要 Google 帳號，此流程會將文稿來源上傳至 Google。請先確認材料允許上傳，包括未發表內容或受限制的研究資料。單獨試用本地檢查不需要 Google 帳號。詳見[安全與資料處理](SECURITY.md)。
 
 Thesis Refiner 為 AI agent 提供可重複執行的流程：將論文主張對回資料與分析、修訂文稿、審閱凍結版本的 PDF，最後整理可核驗的交付。研究與寫作由 agent 完成；程式負責檢查檔案身分、證據契約、額度、審閱紀錄及交付一致性。紀錄格式正確，不等於科學結論已經成立。
 
-<p align="center"><img src="assets/workflow.svg" alt="凍結文稿版本、NotebookLM 專題審閱、本地引用核驗，再對同一版本複審" width="960"></p>
+<a id="demo"></a>
+
+## 示範
+
+<a href="https://www.youtube.com/watch?v=SltgxIEEnI0"><img src="https://i.ytimg.com/vi/SltgxIEEnI0/maxresdefault.jpg" alt="修訂文字，也核對數字來源" width="400"></a> <a href="https://www.youtube.com/watch?v=hlrzT_IOQVk"><img src="https://i.ytimg.com/vi/hlrzT_IOQVk/maxresdefault.jpg" alt="合成短章的數字溯源與修訂" width="400"></a>
+<br><sub>修訂文字，也核對數字來源（0:34）· 合成短章的數字溯源與修訂（4:16）· English / 繁體中文字幕 · 合成短章</sub>
+
+以合成短章與 Codex 彩排修訂產物示範本地數字溯源，保留原稿的失敗檢查並展示修訂後結果；本片未重跑統計模型，也未執行 NotebookLM 複核。兩支影片皆為無聲剪輯版，附繁中／英文燒錄字幕。
+
+## 為什麼用
+
+| 沒有它 | 有了 Thesis Refiner |
+| --- | --- |
+| 文稿裡的數字對不上它所來自的分析輸出。 | 審閱前，把每項實證主張追溯至資料、變數、樣本定義、模型規格與輸出。 |
+| 模型說讀完了整份 PDF，你卻無法知道它實際看了哪些內容。 | 章名、HTTP 200、串流完成或模型自述都不算數；正式終驗要求在同一凍結 PDF 上，以獨立對話完成兩輪完整審查。 |
+| 審閱意見把真實問題和模型誤報混在一起。 | 每項意見都對回凍結文稿，分成真實文稿問題、模型誤報、經核實而保留的內容，或覆蓋缺口。 |
+
+<a id="start"></a>
+
+## 開始使用
+
+**交給 agent**
+
+> 我已把 thesis-refiner 複製到 /path/to/thesis-refiner。請讀它的 SKILL.md 和 docs/agent-quickstart.md，然後對我的私有任務目錄 /path/to/task 做一次範圍明確的本地清點，並告訴我在送出任何 NotebookLM 請求前你會檢查哪些項目。
+
+把工作副本中 [SKILL.md](SKILL.md) 的絕對路徑交給 agent；第一次使用見 [Agent 快速上手](docs/agent-quickstart.md)。文稿、證據與檢查點放在獨立私有任務目錄；先完成本地清點，再准入線上請求。
+
+**執行離線測試**（需提供 `fcntl` 的 POSIX 系統，不支援原生 Windows）
+
+```bash
+git clone https://github.com/lzhs1995/thesis-refiner.git && cd thesis-refiner
+python3 -m venv .venv && . .venv/bin/activate
+python -m pip install -r requirements-test.txt
+python -B -m unittest discover -s tests -v
+```
+
+這就是 CI 在 `main` 上執行的命令，使用 Python 3.10 與 3.12 及 Node.js 22；部分測試會用 `node` 執行 hook。安裝相依套件時會使用套件索引；測試本身不提交 NotebookLM 查詢。跨儲存庫整合測試預設跳過，除非旁邊有相容的 multi-agent-collaboration 工作副本，或 `COLLABORATION_BROKER` 指向它的 `scripts/resource_broker.py`。
+
+若要改為重現 2026-11-10 文件所核對的執行期基線，請在 `cd thesis-refiner` 之後執行 `git checkout --detach c2e14fc86aa51a1efa6cee98fc0c802a02850bba`。該版本中的 README 仍是舊版，請另外保留本指南頁面。
+
+完整測試命令需要提供 `fcntl` 的 POSIX 環境，因為安裝測試會實際執行檔案鎖定。這套完整測試不支援原生 Windows；僅更換虛擬環境啟用命令不能消除這項要求。測試也不代表原生 Word 自動化或 NotebookLM 線上傳輸已可用。
 
 ## 審閱流程
 
@@ -29,6 +84,7 @@ Thesis Refiner 為 AI agent 提供可重複執行的流程：將論文主張對�
 | [SKILL.md](SKILL.md) 與 [references](references/) | 實證追溯、修訂、審查及恢復的任務規則 |
 | [scripts](scripts/) 與 [schemas](schemas/) | 本地驗證、任務檢查點、帳號額度控制及交付檢查 |
 | [tests](tests/) | 合成資料的離線契約測試，包含本機迴路 TLS 探測 |
+| [skills](skills/) | 選用的 Spatial Reproduction Audit 與 Census Source Trace 技能，各附離線工具與合成資料 |
 | [adapters](adapters/) 與 [hooks](hooks/) | 需要明確配置與驗證的客戶端整合材料 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本歷史及已記錄的驗證邊界 |
 
@@ -46,25 +102,17 @@ Thesis Refiner 為 AI agent 提供可重複執行的流程：將論文主張對�
 
 每個專案都有獨立安裝方式，可用於各自文件說明的任務；離線入門不必同時安裝三個專案。組合使用須核相容版本與實際工具配置，安裝其中一個不會自動安裝或啟用另外兩個。統計分析仍由對應工具執行。NotebookLM 線上工作另需既有已認證帳號及設定完成的傳輸入口；原生操作則另需可用的 Word 與 Zotero。
 
-## 本地試用
+<a id="boundaries"></a>
 
-以下命令固定使用已核對的執行期基線 [`c2e14fc`](https://github.com/lzhs1995/thesis-refiner/commit/c2e14fc86aa51a1efa6cee98fc0c802a02850bba)，重現該版程式碼，**不包含這一輪新文件或 SDK 開發候選**。請另外保留本指南頁面；固定版本中的 README 仍是舊版。
+## 不做什麼
 
-離線測試需要 **Python 3.10+**、**Node.js 18+**、Git 與獨立 Python 環境。安裝相依套件時會使用套件索引；測試本身不提交 NotebookLM 查詢。部分整合測試需要相容的協作儲存庫，缺少時會明確跳過。
-
-```bash
-git clone https://github.com/lzhs1995/thesis-refiner.git
-cd thesis-refiner
-git checkout --detach c2e14fc86aa51a1efa6cee98fc0c802a02850bba
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements-test.txt
-python -B -m unittest discover -s tests -v
-```
-
-完整測試命令需要提供 `fcntl` 的 POSIX 環境，因為安裝測試會實際執行檔案鎖定。這套完整測試不支援原生 Windows；僅更換虛擬環境啟用命令不能消除這項要求。測試也不代表原生 Word 自動化或 NotebookLM 線上傳輸已可用。
-
-開始 agent 協助的審閱前，先讀 [Agent 快速上手](docs/agent-quickstart.md)，並把此工作副本的 `SKILL.md` 絕對路徑交給 agent。文稿、證據與檢查點放在獨立私有任務目錄；先完成範圍明確的本地清點，再准入線上請求。
+- 不判定科學主張是否正確；紀錄格式正確，不代表結論成立。
+- 測試與示範影片都不重跑統計模型；統計分析仍由你的分析工具執行。
+- 離線測試不代表原生 Word 自動化或 NotebookLM 線上傳輸已可用。
+- 讀取本儲存庫不會讓任何 agent 取得瀏覽器、Word 工作階段、帳號或操作權限。
+- 安裝器不安裝相依套件、不註冊 hook、不重啟客戶端、不切換全域探索別名，也不遷移執行中的控制器。
+- 遠端結果不明時，不盲目重試，也不改用另一套 SDK 重送同一請求。
+- 完整測試與安裝器都不支援原生 Windows。
 
 ## 選用安裝
 
@@ -76,7 +124,7 @@ python -B scripts/install.py --canonical /absolute/releases/thesis-refiner-VERSI
 python -B scripts/install.py --canonical /absolute/releases/thesis-refiner-VERSION/source --codex-adapter /absolute/releases/thesis-refiner-VERSION/adapter --apply
 ```
 
-若既有受維護檔案的位元組不同，安裝器會拒絕覆寫；完全相同的重裝則允許。舊任務繼續使用原本的來源與轉接路徑。此安裝器不封存完整儲存庫、不切換全域探索別名、不安裝相依套件、不註冊 hook、不重啟客戶端，也不遷移執行中的控制器。受維護檔案安裝器不複製整個文件目錄；這份新指南與圖像也不在前述固定的舊版工作副本中。若需要不可變部署，須另外凍結完整來源並核對清單。詳見[安裝與執行期核驗](references/runtime-validation.md)。
+若既有受維護檔案的位元組不同，安裝器會拒絕覆寫；完全相同的重裝則允許。舊任務繼續使用原本的來源與轉接路徑。此安裝器不封存完整儲存庫、不切換全域探索別名、不安裝相依套件、不註冊 hook、不重啟客戶端，也不遷移執行中的控制器。受維護檔案安裝器不複製整個文件目錄；這份指南與圖像也不在前述固定的舊版工作副本中。若需要不可變部署，須另外凍結完整來源並核對清單。詳見[安裝與執行期核驗](references/runtime-validation.md)。
 
 ## Agent 與工具
 
@@ -86,18 +134,55 @@ Codex、Claude Code、Gemini CLI 及其他 agent 都可以讀取 Markdown 指令
 
 ## Main 與開發狀態
 
-以下狀態記錄於 **2026-11-10**：
+以下狀態依 GitHub 儲存庫記錄於 **2026-12-05**：
 
 | 來源 | 狀態 | 內容邊界 |
 | --- | --- | --- |
-| [Main 執行期基線](https://github.com/lzhs1995/thesis-refiner/commit/c2e14fc86aa51a1efa6cee98fc0c802a02850bba) | 上述試用命令已固定 | 既有工作流程與本地工具；技能版本為 `2026.10.24.1` |
-| [Herdr feature 分支](https://github.com/lzhs1995/thesis-refiner/tree/feature/nested-chapter-workflow-s40-20261104) | 獨立開發線 | 額外協作流程，不包含在上述基線中 |
-| [SDK 草稿 PR #60](https://github.com/lzhs1995/thesis-refiner/pull/60) | 提議合入 Herdr 分支的候選 | 可選 SDK 工作；尚不是 main 已發布功能，也未完成完整 CLI／MCP 整合驗證 |
+| [`main`](https://github.com/lzhs1995/thesis-refiner/tree/main) 於 `4f78a2e`（2026-11-30） | Offline contracts CI 通過；尚未發布 | 技能版本 `2026.11.02-herdr.1`。[#70](https://github.com/lzhs1995/thesis-refiner/pull/70) 將 #55、#56 的章節團隊工作合入 `main`，其中包含 #60 的任務綁定 NotebookLM SDK 傳輸。#66、#69 加入選用的空間與普查技能及離線驗證器；#63 讓既有任務在強制 NotebookLM 路線下沿用固定的舊入口。詳見 [CHANGELOG.md](CHANGELOG.md) 的 `Unreleased`。 |
+| [Release `v2026.10.24.1`](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.24.1)（`a10b25c`，2026-10-23） | GitHub 最新 release | 技能版本 `2026.10.24.1` |
+| [`c2e14fc`](https://github.com/lzhs1995/thesis-refiner/commit/c2e14fc86aa51a1efa6cee98fc0c802a02850bba)（2026-10-23） | 2026-11-10 文件所核對的執行期基線 | 比 release tag 晚兩個提交；技能版本 `2026.10.24.1` |
 
-精確版本、測試觀察及剩餘限制見[開發狀態](docs/development-status.md)。請明確選擇已審閱版本；分支名稱或可讀文件不會切換執行中任務的工具。
+[開發狀態](docs/development-status.md)是 2026-11-10 的日期快照，記錄 SDK 的精確版本、測試觀察及剩餘限制；其中 PR #60 的狀態早於合併。請明確選擇已審閱版本；分支名稱或可讀文件不會切換執行中任務的工具。
+
+<a id="check"></a>
+
+## 自我檢查
+
+`Offline contracts` workflow 在每次 push 與 pull request 時執行三個 job：
+
+```bash
+# 主測試（Python 3.10 與 3.12，Node.js 22）
+python -m pip install -r requirements-test.txt
+python -B -m unittest discover -s tests -v
+# SDK 傳輸（Python 3.12）
+python -m pip install -r requirements-sdk-test.txt
+python -BE -m unittest discover -s tests -p 'test_nlm_sdk*.py' -v
+# 兩次查詢的配對控制器（Python 3.11 與 3.12）
+python -BE tests/run_pair_offline.py
+```
+
+主測試的結尾如下。數字取自 `4f78a2e` 在 Python 3.12 的 CI 執行；測試數與跳過數會隨 Python 版本及是否有選用工作副本而不同。
+
+```text
+Ran 425 tests in 6.820s
+
+OK (skipped=64)
+```
+
+配對控制器會輸出含 `"status": "PASS_PAIR_OFFLINE"` 的 JSON 摘要。
 
 ## 開發與證據
 
 真實論文、憑證、帳號識別資料、原始工作階段及特定機器的驗收紀錄，應保留在私有任務目錄。資料處理與弱點回報方式見 [SECURITY.md](SECURITY.md)。公開測試資料為合成資料，不計入論文驗收。依修改範圍執行適當測試，將跳過的跨儲存庫測試與原生檢查分開報告。
 
 舊 README 已保留於[維護筆記](docs/MAINTENANCE-NOTES.md)，並調整搬移後的相對連結。該檔記錄歷史版本與特定任務觀察，不能自動用來選擇安裝版本。請一併核對 [CHANGELOG.md](CHANGELOG.md)、實際取得的來源版本，以及目前任務綁定的證據。
+
+## 相關專案
+
+- [OfficeCLI Academic Word](https://github.com/lzhs1995/officecli-word-revision)：學術 Word 修訂、論文格式檢查與 Zotero 功能變數保留。
+- [Multi-Agent Collaboration](https://github.com/lzhs1995/multi-agent-collaboration)：macOS 終端裡 Codex 與 Claude Code 的證據綁定交接。
+- [Yang PPT Framework](https://github.com/lzhs1995/yang-ppt-framework)：學術框架圖與原生 PowerPoint 方框連線排版的 agent 技能。
+- [Academic LLM Wiki](https://github.com/lzhs1995/academic-llm-wiki)：多個 agent 共用的 Obsidian 研究知識庫，附引用與連結驗證器。
+- [RUC-thesisdown](https://github.com/lzhs1995/RUC-thesisdown)：人大 bookdown 論文範本規劃中，尚無範本原始碼。
+
+[MIT 授權](https://github.com/lzhs1995/thesis-refiner/blob/main/LICENSE) · © 2026 lzhs1995 and contributors
