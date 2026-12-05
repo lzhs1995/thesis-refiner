@@ -15,7 +15,7 @@ English · [繁體中文](README.zh-TW.md)
 
 [Watch the demo](#demo) · [Get started](#start) · [What it does not do](#boundaries) · [Check it](#check)
 
-<img src="assets/workflow.svg" alt="Freeze a manuscript version, review by topic in NotebookLM, verify citations locally, and review the same version again" width="960">
+<img src="assets/hero.svg" alt="Diagram of the review loop: 01 freeze a candidate (DOCX + PDF), 02 review by topic in NotebookLM, 03 verify text and tables locally, 04 review the same frozen PDF, 05 deliver the files and records; two complete rounds in independent conversations" width="960">
 
 <sub>Schematic of the review loop. It contains no manuscript data.</sub>
 
@@ -61,7 +61,7 @@ python -B -m unittest discover -s tests -v
 
 This is the command CI runs on `main`, with Python 3.10 and 3.12 and Node.js 22; some tests call `node` to run hooks. Dependency installation uses the package index; the tests do not submit NotebookLM queries. Cross-repository integration tests are skipped unless a compatible multi-agent-collaboration checkout sits next to this one, or `COLLABORATION_BROKER` points to its `scripts/resource_broker.py`.
 
-To reproduce the runtime baseline reviewed for the 2026-11-10 documentation instead, run `git checkout --detach c2e14fc86aa51a1efa6cee98fc0c802a02850bba` after `cd thesis-refiner`. That checkout has the earlier README, so keep this guide open separately.
+To reproduce the runtime baseline reviewed for the 2026-11-10 documentation instead, run `git checkout --detach c2e14fc86aa51a1efa6cee98fc0c802a02850bba` after `cd thesis-refiner`. That checkout predates the NotebookLM SDK transport (#60) and the two optional skills (#66, #69). It has the earlier README, so keep this guide open separately.
 
 The complete test command requires a POSIX environment with `fcntl`: installation tests exercise real file locking. Native Windows is not supported by this full suite; changing the virtual-environment activation command does not remove that requirement. These tests also do not establish native Word automation or live NotebookLM transport readiness.
 
@@ -82,7 +82,7 @@ See [the two connected work loops](references/dual-loop-workflow.md), [review an
 | [SKILL.md](SKILL.md) and [references](references/) | Task rules for empirical tracing, revision, review, and recovery |
 | [scripts](scripts/) and [schemas](schemas/) | Local validation, task checkpoints, account-budget controls, and delivery checks |
 | [tests](tests/) | Synthetic offline contract tests, including local loopback TLS probes |
-| [skills](skills/) | Optional Spatial Reproduction Audit and Census Source Trace skills, each with offline tools and synthetic fixtures |
+| [skills](https://github.com/lzhs1995/thesis-refiner/tree/main/skills) | Optional Spatial Reproduction Audit and Census Source Trace skills, each with offline tools and synthetic fixtures |
 | [adapters](adapters/) and [hooks](hooks/) | Integration material requiring explicit client configuration and validation |
 | [CHANGELOG.md](CHANGELOG.md) | Version history and recorded validation boundaries |
 
@@ -138,7 +138,7 @@ Status recorded on **2026-12-05** from the GitHub repository:
 | --- | --- | --- |
 | [`main`](https://github.com/lzhs1995/thesis-refiner/tree/main) at `4f78a2e` (2026-11-30) | Offline contracts CI passing; not yet released | Skill version `2026.11.02-herdr.1`. [#70](https://github.com/lzhs1995/thesis-refiner/pull/70) brought the chapter-team work of #55 and #56 onto `main`, including the task-bound NotebookLM SDK transport from #60. #66 and #69 added the optional spatial and census skills with offline validators; #63 keeps existing tasks on a pinned legacy entry under mandatory NotebookLM routing. See `Unreleased` in [CHANGELOG.md](CHANGELOG.md). |
 | [Release `v2026.10.24.1`](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.24.1) (`a10b25c`, 2026-10-23) | Latest GitHub release | Skill version `2026.10.24.1` |
-| [`c2e14fc`](https://github.com/lzhs1995/thesis-refiner/commit/c2e14fc86aa51a1efa6cee98fc0c802a02850bba) (2026-10-23) | Runtime baseline reviewed for the 2026-11-10 documentation | Two commits after the release tag; skill version `2026.10.24.1` |
+| [`c2e14fc`](https://github.com/lzhs1995/thesis-refiner/commit/c2e14fc86aa51a1efa6cee98fc0c802a02850bba) (2026-10-24) | Runtime baseline reviewed for the 2026-11-10 documentation | Two commits after the release tag; skill version `2026.10.24.1` |
 
 [Development status](docs/development-status.md) is the dated 2026-11-10 snapshot, with exact SDK revisions, test observations and remaining limits; its PR #60 status predates the merge. Choose a reviewed version explicitly; a branch name or readable document does not switch an active task's tools.
 

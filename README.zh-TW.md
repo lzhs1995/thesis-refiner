@@ -15,7 +15,7 @@
 
 [觀看示範](#demo) · [開始使用](#start) · [不做什麼](#boundaries) · [自我檢查](#check)
 
-<img src="assets/workflow.svg" alt="凍結文稿版本、NotebookLM 專題審閱、本地引用核驗，再對同一版本複審" width="960">
+<img src="assets/hero.svg" alt="審閱循環示意圖：01 凍結候選稿（DOCX + PDF），02 在 NotebookLM 按主題審閱，03 在本機核對文字與表格，04 對同一份凍結 PDF 複審，05 交付檔案與紀錄；以獨立對話完成兩輪完整審查" width="960">
 
 <sub>審閱流程示意圖，不含任何文稿資料。</sub>
 
@@ -63,7 +63,7 @@ python -B -m unittest discover -s tests -v
 
 這就是 CI 在 `main` 上執行的命令，使用 Python 3.10 與 3.12 及 Node.js 22；部分測試會用 `node` 執行 hook。安裝相依套件時會使用套件索引；測試本身不提交 NotebookLM 查詢。跨儲存庫整合測試預設跳過，除非旁邊有相容的 multi-agent-collaboration 工作副本，或 `COLLABORATION_BROKER` 指向它的 `scripts/resource_broker.py`。
 
-若要改為重現 2026-11-10 文件所核對的執行期基線，請在 `cd thesis-refiner` 之後執行 `git checkout --detach c2e14fc86aa51a1efa6cee98fc0c802a02850bba`。該版本中的 README 仍是舊版，請另外保留本指南頁面。
+若要改為重現 2026-11-10 文件所核對的執行期基線，請在 `cd thesis-refiner` 之後執行 `git checkout --detach c2e14fc86aa51a1efa6cee98fc0c802a02850bba`。該版本早於 NotebookLM SDK 傳輸（#60）與兩個選用技能（#66、#69），其中的 README 仍是舊版，請另外保留本指南頁面。
 
 完整測試命令需要提供 `fcntl` 的 POSIX 環境，因為安裝測試會實際執行檔案鎖定。這套完整測試不支援原生 Windows；僅更換虛擬環境啟用命令不能消除這項要求。測試也不代表原生 Word 自動化或 NotebookLM 線上傳輸已可用。
 
@@ -84,7 +84,7 @@ python -B -m unittest discover -s tests -v
 | [SKILL.md](SKILL.md) 與 [references](references/) | 實證追溯、修訂、審查及恢復的任務規則 |
 | [scripts](scripts/) 與 [schemas](schemas/) | 本地驗證、任務檢查點、帳號額度控制及交付檢查 |
 | [tests](tests/) | 合成資料的離線契約測試，包含本機迴路 TLS 探測 |
-| [skills](skills/) | 選用的 Spatial Reproduction Audit 與 Census Source Trace 技能，各附離線工具與合成資料 |
+| [skills](https://github.com/lzhs1995/thesis-refiner/tree/main/skills) | 選用的 Spatial Reproduction Audit 與 Census Source Trace 技能，各附離線工具與合成資料 |
 | [adapters](adapters/) 與 [hooks](hooks/) | 需要明確配置與驗證的客戶端整合材料 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本歷史及已記錄的驗證邊界 |
 
@@ -140,7 +140,7 @@ Codex、Claude Code、Gemini CLI 及其他 agent 都可以讀取 Markdown 指令
 | --- | --- | --- |
 | [`main`](https://github.com/lzhs1995/thesis-refiner/tree/main) 於 `4f78a2e`（2026-11-30） | Offline contracts CI 通過；尚未發布 | 技能版本 `2026.11.02-herdr.1`。[#70](https://github.com/lzhs1995/thesis-refiner/pull/70) 將 #55、#56 的章節團隊工作合入 `main`，其中包含 #60 的任務綁定 NotebookLM SDK 傳輸。#66、#69 加入選用的空間與普查技能及離線驗證器；#63 讓既有任務在強制 NotebookLM 路線下沿用固定的舊入口。詳見 [CHANGELOG.md](CHANGELOG.md) 的 `Unreleased`。 |
 | [Release `v2026.10.24.1`](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.24.1)（`a10b25c`，2026-10-23） | GitHub 最新 release | 技能版本 `2026.10.24.1` |
-| [`c2e14fc`](https://github.com/lzhs1995/thesis-refiner/commit/c2e14fc86aa51a1efa6cee98fc0c802a02850bba)（2026-10-23） | 2026-11-10 文件所核對的執行期基線 | 比 release tag 晚兩個提交；技能版本 `2026.10.24.1` |
+| [`c2e14fc`](https://github.com/lzhs1995/thesis-refiner/commit/c2e14fc86aa51a1efa6cee98fc0c802a02850bba)（2026-10-24） | 2026-11-10 文件所核對的執行期基線 | 比 release tag 晚兩個提交；技能版本 `2026.10.24.1` |
 
 [開發狀態](docs/development-status.md)是 2026-11-10 的日期快照，記錄 SDK 的精確版本、測試觀察及剩餘限制；其中 PR #60 的狀態早於合併。請明確選擇已審閱版本；分支名稱或可讀文件不會切換執行中任務的工具。
 
