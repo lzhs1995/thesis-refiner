@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="960" viewBox="0 0 1400 960">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/></marker><marker id="ah-dark" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="ah-grey" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1400" height="960" fill="#ffffff"/>
+<text x="30" y="36" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827" text-anchor="start">thesis-refiner · architecture (main 05f33ac)</text>
+<text x="30" y="58" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#4b5563" text-anchor="start">Everything on the left runs offline. The NotebookLM path on the right is optional, needs an authenticated account and a configured route, and sends one query per process.</text>
+<rect x="40" y="80" width="560" height="64" rx="8" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="54" y="106" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Researcher</text>
+<text x="54" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">keeps the manuscript, data and records in a private task directory</text>
+<rect x="640" y="80" width="720" height="64" rx="8" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="654" y="106" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">AI agent (Codex, Claude Code, Gemini CLI)</text>
+<text x="654" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">reads SKILL.md and references/, runs the scripts, writes the revision</text>
+<rect x="30" y="170" width="640" height="690" rx="12" fill="#fafafa" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="46" y="194" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#4b5563" text-anchor="start">Offline checks (no network)</text>
+<rect x="50" y="210" width="600" height="100" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="70" cy="231" r="12" fill="#6d28d9"/>
+<text x="70" y="235.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="90" y="236" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Private task directory</text>
+<text x="64" y="258" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">manuscript.docx and its Word-exported PDF, data CSV and model outputs,</text>
+<text x="64" y="277" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">empirical trace contract, task state, review answers and receipts</text>
+<rect x="50" y="340" width="290" height="120" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="70" cy="361" r="12" fill="#15803d"/>
+<text x="70" y="365.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="90" y="366" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Manuscript inventory</text>
+<text x="64" y="388" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">workflow.py inventory</text>
+<text x="64" y="407" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">paragraphs, tables, formulas and</text>
+<text x="64" y="426" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">figures of the DOCX, with SHA-256</text>
+<rect x="360" y="340" width="290" height="120" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="380" cy="361" r="12" fill="#15803d"/>
+<text x="380" y="365.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="400" y="366" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Empirical trace</text>
+<text x="374" y="388" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">empirical_trace.py</text>
+<text x="374" y="407" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">sample fingerprints, table cells</text>
+<text x="374" y="426" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">status OPEN or CLOSED, exit 2</text>
+<text x="374" y="445" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">no model run, no tolerance repair</text>
+<rect x="50" y="490" width="600" height="138" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="70" cy="511" r="12" fill="#15803d"/>
+<text x="70" y="515.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<text x="90" y="516" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Evidence chain and acceptance</text>
+<text x="64" y="538" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">workflow.py audit-chain · affected · acceptance</text>
+<text x="64" y="557" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">numeric dispositions and the nodes a change affects</text>
+<text x="64" y="576" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">two review rounds in separate conversations on the same frozen PDF</text>
+<text x="64" y="595" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">DOCX and PDF bound by a Word-native export receipt</text>
+<text x="64" y="614" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">COMPLETE only when the chain, the trace and every document pass</text>
+<rect x="50" y="660" width="600" height="100" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="70" cy="681" r="12" fill="#15803d"/>
+<text x="70" y="685.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<text x="90" y="686" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Delivery checks</text>
+<text x="64" y="708" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">delivery_manifest.py · delivery_audit.py</text>
+<text x="64" y="727" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">verify the manifest or ZIP and generate local links</text>
+<text x="64" y="746" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">check DOCX derivatives offline (no native, visual or NotebookLM review)</text>
+<text x="50" y="790" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#4b5563" text-anchor="start">Hooks, adapters and the installer (install.py) need explicit client configuration;</text>
+<text x="50" y="810" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#4b5563" text-anchor="start">reading the repository does not give an agent a browser, a Word session or an account.</text>
+<rect x="700" y="170" width="670" height="690" rx="12" fill="#f8fbff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="716" y="194" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="start">Optional NotebookLM review</text>
+<rect x="720" y="210" width="630" height="119" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="740" cy="231" r="12" fill="#15803d"/>
+<text x="740" y="235.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<text x="760" y="236" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Task-bound query entry</text>
+<text x="734" y="258" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">nlm_sdk_entry.py prepare · run</text>
+<text x="734" y="277" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">checks inputs, the pinned SDK file tree and the route policy</text>
+<text x="734" y="296" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">uses the bound cached account; login and token refresh are refused</text>
+<text x="734" y="315" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">one query per process, through the original resource broker</text>
+<rect x="720" y="360" width="300" height="100" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="740" cy="381" r="12" fill="#c2410c"/>
+<text x="740" y="385.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7</text>
+<text x="760" y="386" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Resource broker</text>
+<text x="734" y="408" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">scripts/resource_broker.py</text>
+<text x="734" y="427" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">account lease and budget</text>
+<text x="734" y="446" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">from multi-agent-collaboration</text>
+<rect x="1050" y="360" width="300" height="100" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1070" cy="381" r="12" fill="#15803d"/>
+<text x="1070" y="385.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
+<text x="1090" y="386" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Network guards</text>
+<text x="1064" y="408" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">nlm_network_guard.py</text>
+<text x="1064" y="427" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">optional hook: only the pinned entry</text>
+<text x="1064" y="446" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">nlm_route_gate.py: fixed local proxy</text>
+<rect x="720" y="490" width="630" height="138" rx="8" fill="#cffafe" stroke="#0e7490" stroke-width="1.5"/>
+<circle cx="740" cy="511" r="12" fill="#0e7490"/>
+<text x="740" y="515.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">9</text>
+<text x="760" y="516" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Single-attempt HTTPS seam</text>
+<text x="734" y="538" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">nlm_sdk_adapter_v3.py → _v2 → nlm_sdk_adapter.py</text>
+<text x="734" y="557" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">builds the request with notebooklm-py or notebooklm_tools, stops it before</text>
+<text x="734" y="576" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">the SDK sends, then posts once: HTTPS to notebooklm.google.com, no retries</text>
+<text x="734" y="595" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">archives HTTP.json and the raw response, a second POST is refused</text>
+<text x="734" y="614" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">parses the answer text and native citations</text>
+<rect x="720" y="660" width="630" height="81" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="740" cy="681" r="12" fill="#c2410c"/>
+<text x="740" y="685.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">10</text>
+<text x="760" y="686" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">NotebookLM (Google, external)</text>
+<text x="734" y="708" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">answers against the sources bound to the frozen PDF</text>
+<path d="M 320 144 L 320 210" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="330" y="182" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">provides files</text>
+<path d="M 680 144 L 680 545 L 650 545" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="676" y="330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="end">runs</text>
+<path d="M 195 310 L 195 340" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="205" y="330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start" font-style="italic">reads</text>
+<path d="M 505 310 L 505 340" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="515" y="330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start" font-style="italic">reads</text>
+<path d="M 505 460 L 505 490" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="515" y="480" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start" font-style="italic">trace result</text>
+<path d="M 195 460 L 195 490" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<path d="M 350 628 L 350 660" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="360" y="650" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start" font-style="italic">accepted state</text>
+<path d="M 1035 144 L 1035 210" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1045" y="182" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">prepare, run</text>
+<path d="M 870 329 L 870 360" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="880" y="350" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">lease</text>
+<path d="M 1200 360 L 1200 329" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="1210" y="350" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start" font-style="italic">allows the entry</text>
+<path d="M 1035 329 L 1035 490" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1045" y="478" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">one query</text>
+<path d="M 900 628 L 900 660" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="910" y="650" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">POST</text>
+<path d="M 1150 660 L 1150 628" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="1160" y="650" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start" font-style="italic">streamed answer</text>
+<rect x="658" y="579" width="54" height="17" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M 720 600 L 650 600" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="685" y="592" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle" font-style="italic">answers</text>
+<rect x="40" y="900" width="22" height="16" rx="3" fill="#cffafe" stroke="#0e7490" stroke-width="1.5"/>
+<text x="70" y="913" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">APIs / interfaces</text>
+<rect x="206.4" y="900" width="22" height="16" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="236.4" y="913" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">Middleware / clients</text>
+<rect x="394.4" y="900" width="22" height="16" rx="3" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="424.4" y="913" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">Backend / execution</text>
+<rect x="575.2" y="900" width="22" height="16" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="605.2" y="913" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">Data / local resources</text>
+<rect x="777.6" y="900" width="22" height="16" rx="3" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="807.6" y="913" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">People and agents</text>
+<path d="M 944.0 908 L 980.0 908" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="988.0" y="913" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">request</text>
+<path d="M 1054.0 908 L 1090.0 908" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="1098.0" y="913" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">result / read</text>
+</svg>
