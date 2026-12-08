@@ -1,0 +1,27 @@
+Thesis Refiner
+Copyright (c) 2026 lzhs1995 and contributors
+
+This repository is released under the MIT License; see LICENSE.
+
+It contains no code or binaries from third-party projects. The optional
+NotebookLM transport imports these packages when they are installed
+separately. The SDK CI job installs the versions pinned in
+requirements-sdk-test.txt from PyPI.
+
+- notebooklm-py (https://github.com/teng-lin/notebooklm-py), MIT License.
+- notebooklm-mcp-cli (https://github.com/jacob-bd/gemini-notebook-mcp-cli),
+  MIT License.
+- HTTPX (https://github.com/encode/httpx), BSD 3-Clause License, with the
+  http2 extra: h2, hpack and hyperframe (https://github.com/python-hyper),
+  MIT License.
+
+README images:
+
+- assets/features-overview.png: six frames of the evidence-tracing
+  walkthrough (https://www.youtube.com/watch?v=hlrzT_IOQVk), only cropped,
+  scaled and marked. The chapter and data are synthetic; the revision was
+  written by Codex during rehearsal.
+- assets/architecture.svg/.png and assets/related-projects.svg/.png: drawn
+  for this README from the repository's files.
+- assets/logo.svg, assets/hero.svg and assets/workflow.svg: existing images
+  of this repository.

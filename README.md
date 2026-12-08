@@ -13,7 +13,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Watch the demo](#demo) · [Get started](#start) · [What it does not do](#boundaries) · [Check it](#check)
+[Watch the demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Get started](#start) · [What it does not do](#boundaries) · [Check it](#check) · [Related projects](#related-projects)
 
 <img src="https://raw.githubusercontent.com/lzhs1995/thesis-refiner/65ba3a71b6a117c77dbeac972cb6273c26c63933/assets/hero.svg" alt="Diagram of the review loop: 01 freeze a candidate (DOCX + PDF), 02 review by topic in NotebookLM, 03 verify text and tables locally, 04 review the same frozen PDF, 05 deliver the files and records; two complete rounds in independent conversations" width="960">
 
@@ -39,6 +39,30 @@ Local evidence tracing on a synthetic chapter, using the Codex revision produced
 | A number in the manuscript does not match the analysis output it came from. | Each empirical claim is traced to its data, variables, sample definition, model specification and output before review. |
 | A model says it read the whole PDF, and you cannot tell what it covered. | Titles, HTTP 200, a completed stream or a model's own claim do not count. Final acceptance needs two complete rounds on the same frozen PDF in independent conversations. |
 | Review comments mix real problems with model mistakes. | Each finding is matched to the frozen document and sorted into a real manuscript problem, a model mistake, content correctly kept, or a coverage gap. |
+
+## Features
+
+<p align="center"><img src="assets/features-overview.png" width="100%" alt="Figure 1: six numbered terminal frames. 1 the chapter says 121 people while the raw CSV has 120 IDs; 2 empirical_trace.py reports pass false, NUMERICAL_MISMATCH and OPEN; 3 the revision rationale table; 4 the chapter diff; 5 the same checker reports pass true and CLOSED on the revised table; 6 the originals still have the hashes recorded before revising"></p>
+<p align="center">Figure 1. One synthetic chapter traced, revised and checked again (frames of the <a href="https://www.youtube.com/watch?v=hlrzT_IOQVk">evidence-tracing walkthrough</a>)</p>
+
+The frames are only cropped, scaled and marked. The chapter and data are synthetic. The terminal ran `scripts/empirical_trace.py` from commit `5e7479c`, and that file is unchanged on `main`. Codex wrote the revision during rehearsal. No statistical model was rerun and NotebookLM was not used.
+
+1. **Compare the claim with the raw data.** The chapter says the sample has 121 people and group 0 has 58. Counting the CSV gives 120 unique person IDs: 57 in group 0 and 63 in group 1.
+2. **Run the empirical trace.** `scripts/empirical_trace.py` checks the claimed table against the data. It reports `"pass": false`, `NUMERICAL_MISMATCH` and status `OPEN`, and exits with code 2.
+3. **Record each change with its evidence.** The revision rationale lists the original claim, the revision and the evidence for every change.
+4. **Revise the chapter.** The diff corrects the counts and removes the sentence saying that group membership causes the score difference. Randomly generated groups cannot support that claim.
+5. **Check the revision with the same checker.** On the revised table the checker reports `"pass": true`, a `max_absolute_error` of `"0"`, `"tolerance_modified": false` and status `CLOSED`. `full_reproduction` stays `false` because the checker does not run models.
+6. **Keep the originals.** Before revising, `REVISION-START.json` records the SHA-256 of each original file. Afterwards the original chapter, claimed table and first audit still have those hashes.
+
+## Architecture
+
+<p align="center"><a href="assets/architecture.svg"><img src="assets/architecture.png" width="100%" alt="Figure 2: on the left, offline checks: 1 private task directory, 2 workflow.py inventory, 3 empirical_trace.py, 4 workflow.py audit-chain, affected and acceptance, 5 delivery_manifest.py and delivery_audit.py. On the right, the optional NotebookLM path: 6 nlm_sdk_entry.py, 7 resource_broker.py from multi-agent-collaboration, 8 network guards, 9 the single-attempt HTTPS seam, 10 NotebookLM"></a></p>
+<p align="center">Figure 2. Offline checks and the optional NotebookLM path (main 05f33ac)</p>
+
+Solid arrows are requests or writes; dashed arrows are results or reads. The numbers match the boxes.
+
+- **Offline checks (1–5).** The researcher keeps the manuscript, its Word-exported PDF, data, model outputs and review records in a private task directory (1). `workflow.py inventory` lists the paragraphs, tables, formulas and figures of the DOCX with SHA-256 hashes (2). `empirical_trace.py` compares declared table cells with the data and reports `OPEN`, `CLOSED_WITH_DOCUMENTED_PARTIALS` or `CLOSED`. It runs no model and does not change tolerances (3). `workflow.py audit-chain`, `affected` and `acceptance` connect numeric dispositions, the nodes a change affects and the review rounds. Acceptance is `COMPLETE` only when the chain, the trace and every document pass (4). `delivery_manifest.py` verifies a delivery manifest or ZIP, and `delivery_audit.py` checks DOCX derivatives offline (5).
+- **Optional NotebookLM review (6–10).** `nlm_sdk_entry.py prepare` and `run` check the inputs, the pinned SDK file tree and the route policy. They use the bound cached account and refuse login and token refresh (6). Each run takes an account lease and budget from `scripts/resource_broker.py` in [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration) (7). `nlm_route_gate.py` checks the fixed local proxy before sending. If you enable the client hook, `nlm_network_guard.py` lets only the pinned entry use the network (8). In `nlm_sdk_adapter_v3.py`, a pinned SDK builds the request and is stopped before it sends; the adapter then posts the request once to `notebooklm.google.com` without retries and archives the HTTP record and the raw response (9, 10). The parsed answer and its citations go back to the review records that acceptance checks (4).
 
 <a id="start"></a>
 
@@ -176,6 +200,21 @@ Keep real manuscripts, credentials, account identifiers, raw sessions, and machi
 The former README is preserved in [Maintenance notes](docs/MAINTENANCE-NOTES.md), with its relative links adjusted for that location. It records historical versions and task-specific observations; it is not an automatic release selector. Use [CHANGELOG.md](CHANGELOG.md), the source you actually checked out, and the current task's pinned evidence together.
 
 ## Related projects
+
+Thesis Refiner is not a GitHub fork and copies no code from the projects below. The optional NotebookLM transport imports two independent NotebookLM SDKs and HTTPX when they are installed. The SDK CI job installs the versions pinned in [requirements-sdk-test.txt](requirements-sdk-test.txt); the repository does not bundle them, and the offline checks need none of them.
+
+<p align="center"><a href="assets/related-projects.svg"><img src="assets/related-projects.png" width="100%" alt="Figure 3: thesis-refiner binds resource_broker.py from multi-agent-collaboration by hash and a release of officecli-word-revision; teng-lin/notebooklm-py, jacob-bd/gemini-notebook-mcp-cli and encode/httpx are optional runtime dependencies of the NotebookLM transport"></a></p>
+<p align="center">Figure 3. Projects this repository binds or calls (checked 2026-12-09)</p>
+
+| Project | Relationship | License | ★ / last commit (UTC) | What Thesis Refiner uses | Where they differ |
+| --- | --- | --- | --- | --- | --- |
+| [teng-lin/notebooklm-py](https://github.com/teng-lin/notebooklm-py) | Optional dependency, PyPI `notebooklm-py` 0.8.6 | MIT | 20,528 / 2026-12-08 | With provider `teng`, [`build_streaming_chat_request`](https://github.com/teng-lin/notebooklm-py/blob/f72b808af26004b34bf2e350470bdb48450c4535/src/notebooklm/_web/params/chat_stream.py#L31) builds the chat request and [`parse_streaming_chat_response`](https://github.com/teng-lin/notebooklm-py/blob/f72b808af26004b34bf2e350470bdb48450c4535/src/notebooklm/_web/rows/chat_stream.py#L138) parses the answer. For both providers, its chunk extractor confirms that a marked final answer and a terminal chunk arrived | A general unofficial Python library for NotebookLM's undocumented APIs. Thesis Refiner uses only its request builder and parsers and sends the request itself |
+| [jacob-bd/gemini-notebook-mcp-cli](https://github.com/jacob-bd/gemini-notebook-mcp-cli) | Optional dependency, PyPI `notebooklm-mcp-cli` 0.16.1 | MIT | 6,690 / 2026-11-30 | The entry loads the cached login with its `AuthManager` and [`NotebookLMClient`](https://github.com/jacob-bd/gemini-notebook-mcp-cli/blob/8f33b8e646f3bd65b00d4ebb48fdfa5a85a8bf41/src/notebooklm_tools/core/client.py#L45). With provider `jacob`, [`query()`](https://github.com/jacob-bd/gemini-notebook-mcp-cli/blob/8f33b8e646f3bd65b00d4ebb48fdfa5a85a8bf41/src/notebooklm_tools/core/conversation.py#L363) builds the request, the adapter captures it before the SDK sends, and the SDK parses the answer | A CLI and MCP server for Gemini Notebook (formerly NotebookLM). Thesis Refiner disables its token refresh and RPC methods and runs one request per process, because the capture swaps a module global and is not thread-safe |
+| [encode/httpx](https://github.com/encode/httpx) | Transport dependency, `httpx[http2]` 0.28.1 | BSD-3-Clause | 16,067 / 2026-11-26 | `BoundedHTTP` in `nlm_sdk_adapter.py` sends the single POST over HTTP/2 through [`AsyncHTTPTransport`](https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/httpx/_transports/default.py#L279) with `retries=0` and `trust_env=False` | A general HTTP client. Thesis Refiner adds the one-POST limit, the deadlines and the raw-response archive |
+
+Stars, licenses and last commits were read from the GitHub API on 2026-12-09 at 01:39 Taipei time; the last commit is the newest one on the default branch. The source links point to those commits, which are newer than the pinned releases. The calls are in [`scripts/nlm_sdk_adapter.py`](scripts/nlm_sdk_adapter.py) (`BoundedHTTP`, `jacob_request`, `teng_request`, `parse_answer`) and [`scripts/nlm_sdk_entry.py`](scripts/nlm_sdk_entry.py) (`transport`). See [NOTICE](NOTICE).
+
+By the same author:
 
 - [OfficeCLI Academic Word](https://github.com/lzhs1995/officecli-word-revision): academic Word revisions, thesis formatting checks, and Zotero field preservation.
 - [Multi-Agent Collaboration](https://github.com/lzhs1995/multi-agent-collaboration): evidence-bound handoffs between Codex and Claude Code in macOS terminals.

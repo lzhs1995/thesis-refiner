@@ -13,7 +13,7 @@
 
 [English](README.md) · 繁體中文
 
-[觀看示範](#demo) · [開始使用](#start) · [不做什麼](#boundaries) · [自我檢查](#check)
+[觀看示範](#demo) · [功能](#features) · [架構](#architecture) · [開始使用](#start) · [不做什麼](#boundaries) · [自我檢查](#check) · [相關專案](#related-projects)
 
 <img src="assets/hero.svg" alt="審閱循環示意圖：01 凍結候選稿（DOCX + PDF），02 在 NotebookLM 按主題審閱，03 在本機核對文字與表格，04 對同一份凍結 PDF 複審，05 交付檔案與紀錄；以獨立對話完成兩輪完整審查" width="960">
 
@@ -41,6 +41,34 @@ Thesis Refiner 為 AI agent 提供可重複執行的流程：將論文主張對�
 | 文稿裡的數字對不上它所來自的分析輸出。 | 審閱前，把每項實證主張追溯至資料、變數、樣本定義、模型規格與輸出。 |
 | 模型說讀完了整份 PDF，你卻無法知道它實際看了哪些內容。 | 章名、HTTP 200、串流完成或模型自述都不算數；正式終驗要求在同一凍結 PDF 上，以獨立對話完成兩輪完整審查。 |
 | 審閱意見把真實問題和模型誤報混在一起。 | 每項意見都對回凍結文稿，分成真實文稿問題、模型誤報、經核實而保留的內容，或覆蓋缺口。 |
+
+<a id="features"></a>
+
+## 功能
+
+<p align="center"><img src="assets/features-overview.png" width="100%" alt="圖 1：六格編號的終端畫面。1 短章寫 121 人，原始 CSV 只有 120 個 ID；2 empirical_trace.py 回報 pass false、NUMERICAL_MISMATCH 與 OPEN；3 修訂依據表；4 短章差異；5 同一檢查器對修訂後的表格回報 pass true 與 CLOSED；6 原始檔案仍是修訂前記錄的雜湊"></p>
+<p align="center">圖 1. 一份合成短章的溯源、修訂與複查（取自<a href="https://www.youtube.com/watch?v=hlrzT_IOQVk">合成短章的數字溯源與修訂</a>影片畫面）</p>
+
+畫面只經裁切、縮放與標框。短章與資料均為合成。終端執行的是提交 `5e7479c` 的 `scripts/empirical_trace.py`，該檔在 `main` 上沒有改動。修訂由 Codex 在彩排時撰寫。沒有重跑統計模型，也沒有使用 NotebookLM。圖內文字為英文。
+
+1. **把主張對回原始資料。** 短章寫樣本 121 人、第 0 組 58 人。清點 CSV 得到 120 個不重複的人員 ID：第 0 組 57 人，第 1 組 63 人。
+2. **執行數字溯源。** `scripts/empirical_trace.py` 把短章聲稱的表格對回資料，回報 `"pass": false`、`NUMERICAL_MISMATCH` 與狀態 `OPEN`，結束碼為 2。
+3. **每處修改都附證據。** 修訂依據逐項列出原主張、修訂內容與證據。
+4. **修訂短章。** 差異顯示人數已改正，並刪去「組別造成分數差異」一句。隨機產生的組別無法支持這個因果主張。
+5. **用同一檢查器複查。** 對修訂後的表格，檢查器回報 `"pass": true`、`max_absolute_error` 為 `"0"`、`"tolerance_modified": false` 與狀態 `CLOSED`。檢查器不執行模型，因此 `full_reproduction` 仍為 `false`。
+6. **保留原始檔案。** 修訂前，`REVISION-START.json` 記下每個原始檔案的 SHA-256。修訂後，原短章、聲稱表格與第一次審核結果的雜湊仍與記錄相同。
+
+<a id="architecture"></a>
+
+## 架構
+
+<p align="center"><a href="assets/architecture.svg"><img src="assets/architecture.png" width="100%" alt="圖 2：左側為離線檢查：1 私有任務目錄，2 workflow.py inventory，3 empirical_trace.py，4 workflow.py audit-chain、affected 與 acceptance，5 delivery_manifest.py 與 delivery_audit.py。右側為選用的 NotebookLM 路徑：6 nlm_sdk_entry.py，7 multi-agent-collaboration 的 resource_broker.py，8 網路防護，9 單次嘗試的 HTTPS 接縫，10 NotebookLM"></a></p>
+<p align="center">圖 2. 離線檢查與選用的 NotebookLM 路徑（main 05f33ac）</p>
+
+實線表示請求或寫入，虛線表示結果或讀取；編號與方框對應。圖內文字為英文。
+
+- **離線檢查（1–5）。** 研究者把文稿、Word 匯出的 PDF、資料、模型輸出與審閱紀錄放在私有任務目錄（1）。`workflow.py inventory` 列出 DOCX 的段落、表格、公式與圖，附 SHA-256（2）。`empirical_trace.py` 把聲稱的表格儲存格對回資料，回報 `OPEN`、`CLOSED_WITH_DOCUMENTED_PARTIALS` 或 `CLOSED`；它不執行模型，也不修改容差（3）。`workflow.py audit-chain`、`affected` 與 `acceptance` 串起數字裁決、修改波及的節點與審閱輪次；證據鏈、溯源與每份文件都通過時，終驗才為 `COMPLETE`（4）。`delivery_manifest.py` 核對交付清單或 ZIP，`delivery_audit.py` 離線檢查 DOCX 衍生檔（5）。
+- **選用的 NotebookLM 複核（6–10）。** `nlm_sdk_entry.py prepare` 與 `run` 核對輸入、釘選的 SDK 檔案樹與路線政策，使用已綁定的快取帳號，拒絕登入與權杖更新（6）。每次執行向 [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration) 的 `scripts/resource_broker.py` 取得帳號租約與額度（7）。`nlm_route_gate.py` 在送出前核對固定的本機代理；若你啟用客戶端 hook，`nlm_network_guard.py` 只允許釘選的入口連網（8）。在 `nlm_sdk_adapter_v3.py` 裡，由釘選的 SDK 建構請求，並在 SDK 送出前攔下；接著由 adapter 向 `notebooklm.google.com` 只送一次、不重試，並封存 HTTP 紀錄與原始回應（9、10）。解析後的回答與引用回到審閱紀錄，供終驗檢查（4）。
 
 <a id="start"></a>
 
@@ -177,7 +205,24 @@ OK (skipped=64)
 
 舊 README 已保留於[維護筆記](docs/MAINTENANCE-NOTES.md)，並調整搬移後的相對連結。該檔記錄歷史版本與特定任務觀察，不能自動用來選擇安裝版本。請一併核對 [CHANGELOG.md](CHANGELOG.md)、實際取得的來源版本，以及目前任務綁定的證據。
 
+<a id="related-projects"></a>
+
 ## 相關專案
+
+Thesis Refiner 不是 GitHub fork，也沒有複製下列專案的程式碼。選用的 NotebookLM 傳輸在另行安裝後才會匯入兩個獨立的 NotebookLM SDK 與 HTTPX。SDK 的 CI 作業依 [requirements-sdk-test.txt](requirements-sdk-test.txt) 安裝釘選版本；本儲存庫不附帶這些套件，離線檢查也都用不到。
+
+<p align="center"><a href="assets/related-projects.svg"><img src="assets/related-projects.png" width="100%" alt="圖 3：thesis-refiner 以雜湊綁定 multi-agent-collaboration 的 resource_broker.py，並綁定 officecli-word-revision 的一個版本；teng-lin/notebooklm-py、jacob-bd/gemini-notebook-mcp-cli 與 encode/httpx 是 NotebookLM 傳輸的選用執行期依賴"></a></p>
+<p align="center">圖 3. 本儲存庫綁定或呼叫的專案（核查於 2026-12-09，圖內文字為英文）</p>
+
+| 專案 | 關係 | 授權 | ★ / 最近提交（UTC） | Thesis Refiner 用到什麼 | 不同之處 |
+| --- | --- | --- | --- | --- | --- |
+| [teng-lin/notebooklm-py](https://github.com/teng-lin/notebooklm-py) | 選用依賴，PyPI `notebooklm-py` 0.8.6 | MIT | 20,528 / 2026-12-08 | provider 為 `teng` 時，由 [`build_streaming_chat_request`](https://github.com/teng-lin/notebooklm-py/blob/f72b808af26004b34bf2e350470bdb48450c4535/src/notebooklm/_web/params/chat_stream.py#L31) 建構對話請求，[`parse_streaming_chat_response`](https://github.com/teng-lin/notebooklm-py/blob/f72b808af26004b34bf2e350470bdb48450c4535/src/notebooklm/_web/rows/chat_stream.py#L138) 解析回答。兩種 provider 都用它的分塊解析確認已收到標記為最終回答的分塊與結尾分塊 | 它是呼叫 NotebookLM 未公開 API 的通用非官方 Python 函式庫。Thesis Refiner 只用它的請求建構與解析，請求由自己送出 |
+| [jacob-bd/gemini-notebook-mcp-cli](https://github.com/jacob-bd/gemini-notebook-mcp-cli) | 選用依賴，PyPI `notebooklm-mcp-cli` 0.16.1 | MIT | 6,690 / 2026-11-30 | 入口以它的 `AuthManager` 與 [`NotebookLMClient`](https://github.com/jacob-bd/gemini-notebook-mcp-cli/blob/8f33b8e646f3bd65b00d4ebb48fdfa5a85a8bf41/src/notebooklm_tools/core/client.py#L45) 載入快取的登入資料。provider 為 `jacob` 時，由 [`query()`](https://github.com/jacob-bd/gemini-notebook-mcp-cli/blob/8f33b8e646f3bd65b00d4ebb48fdfa5a85a8bf41/src/notebooklm_tools/core/conversation.py#L363) 建構請求，adapter 在 SDK 送出前攔下，再由 SDK 解析回答 | 它是 Gemini Notebook（原 NotebookLM）的 CLI 與 MCP 伺服器。Thesis Refiner 停用它的權杖更新與 RPC 方法，每個行程只送一個請求，因為攔截會替換模組全域物件，不是執行緒安全的 |
+| [encode/httpx](https://github.com/encode/httpx) | 傳輸依賴，`httpx[http2]` 0.28.1 | BSD-3-Clause | 16,067 / 2026-11-26 | `nlm_sdk_adapter.py` 的 `BoundedHTTP` 透過 [`AsyncHTTPTransport`](https://github.com/encode/httpx/blob/e347fb5e93b91f7cf63a575f595f33db8d90fe20/httpx/_transports/default.py#L279) 以 HTTP/2 送出唯一一次 POST，設定 `retries=0` 與 `trust_env=False` | 它是通用 HTTP 用戶端。Thesis Refiner 另加只送一次的限制、期限與原始回應封存 |
+
+星標、授權與最近提交於臺北時間 2026-12-09 01:39 由 GitHub API 讀取；最近提交指預設分支上最新的提交。原始碼連結指向這些提交，它們比釘選的版本新。呼叫位置在 [`scripts/nlm_sdk_adapter.py`](scripts/nlm_sdk_adapter.py)（`BoundedHTTP`、`jacob_request`、`teng_request`、`parse_answer`）與 [`scripts/nlm_sdk_entry.py`](scripts/nlm_sdk_entry.py)（`transport`）。另見 [NOTICE](NOTICE)。
+
+同作者的專案：
 
 - [OfficeCLI Academic Word](https://github.com/lzhs1995/officecli-word-revision)：學術 Word 修訂、論文格式檢查與 Zotero 功能變數保留。
 - [Multi-Agent Collaboration](https://github.com/lzhs1995/multi-agent-collaboration)：macOS 終端裡 Codex 與 Claude Code 的證據綁定交接。
