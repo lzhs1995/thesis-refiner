@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "thesis-refiner"
+abstract: "Evidence-traced thesis refinement workflow where local agents revise manuscripts, NotebookLM reviews frozen PDF sources, and local validators verify conclusions."
+authors:
+  - family-names: Lu
+    given-names: Ruipeng
+    alias: "盧瑞鵬"
+    affiliation: "Renmin University of China"
+repository-code: "https://github.com/lzhs1995/thesis-refiner"
+url: "https://github.com/lzhs1995/thesis-refiner"
+license: MIT
+version: 2026.10.24.1
+date-released: 2026-10-24
+keywords:
+  - dissertation
+  - NotebookLM
+  - academic writing
+  - verification
