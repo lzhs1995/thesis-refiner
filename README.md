@@ -13,7 +13,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Watch the demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Get started](#start) · [What it does not do](#boundaries) · [Check it](#check) · [Related projects](#related-projects)
+[Watch the demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Get started](#start) · [What it does not do](#boundaries) · [Check it](#check) · [Related projects](#related-projects) · [Changelog](#changelog) · [Citation](#citation) · [Star History](#star-history)
 
 <img src="https://raw.githubusercontent.com/lzhs1995/thesis-refiner/65ba3a71b6a117c77dbeac972cb6273c26c63933/assets/hero.svg" alt="Diagram of the review loop: 01 freeze a candidate (DOCX + PDF), 02 review by topic in NotebookLM, 03 verify text and tables locally, 04 review the same frozen PDF, 05 deliver the files and records; two complete rounds in independent conversations" width="960">
 
@@ -221,5 +221,46 @@ By the same author:
 - [Yang PPT Framework](https://github.com/lzhs1995/yang-ppt-framework): an agent skill for academic framework diagrams and native PowerPoint box-and-line layouts.
 - [Academic LLM Wiki](https://github.com/lzhs1995/academic-llm-wiki): an Obsidian research vault shared by several agents, with citation and link validators.
 - [RUC-thesisdown](https://github.com/lzhs1995/RUC-thesisdown): a planned RUC bookdown thesis template; no template source yet.
+
+## Changelog
+
+| Version | Changes | Release Date |
+| --- | --- | --- |
+| main | Bounded two-query NotebookLM pair controller, portable spatial-reproduction & census-source-trace skills, explicit authorization required for global NLM hooks, and exact-SHA Codex alias preview/apply. | Unreleased |
+| [2026.10.24.1](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.24.1) | Consumes MAC 0.4.67 fair file sweeps, semantic successor previews, pinned-review boundary and separated owned-PDF vs. Zotero lanes. | 2026-10-24 |
+| [2026.10.22.1](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.22.1) | Aligns with MAC 0.4.61: WIP cap of two unreviewed packages per author, immutable final outputs and `NOT_RUN` for unavailable tools. | 2026-10-22 |
+| [2026.10.21.1](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.21.1) | Task-bound supervisor STANDBY consumption with exact SHA and MAC 0.4.59 stable-hook guidance. | 2026-10-21 |
+| [2026.10.20.2](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.20.2) | Character-formatting preservation during manuscript revision and alignment with MAC 0.4.58 protected delivery. | 2026-10-20 |
+| [2026.10.20.1](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.20.1) | Three-mode task continuity contract (normal teamwork, Codex continuation and dual-Claude peer coordination). | 2026-10-20 |
+| [2026.10.19.8](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.19.8) | Aligns dissertation collaboration adapter with MAC 0.4.54 communication contract. | 2026-10-20 |
+| [2026.10.19.7](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.19.7) | Aligns collaboration instructions with MAC 0.4.53 and Claude 2.1.303 layout fixes. | 2026-10-19 |
+
+Full history: [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/lzhs1995/thesis-refiner/releases).
+
+## Citation
+
+If thesis-refiner contributes to published work, please cite it:
+
+```text
+Lu, R. (2026). thesis-refiner (Version 2026.10.24.1) [Computer software]. https://github.com/lzhs1995/thesis-refiner
+```
+
+```bibtex
+@software{Lu_thesis-refiner_2026,
+author = {Lu, Ruipeng},
+license = {MIT},
+month = oct,
+title = {{thesis-refiner}},
+url = {https://github.com/lzhs1995/thesis-refiner},
+version = {2026.10.24.1},
+year = {2026}
+}
+```
+
+GitHub's "Cite this repository" button in the sidebar produces the same APA and BibTeX entries from [CITATION.cff](CITATION.cff).
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/thesis-refiner&type=Date)](https://star-history.com/#lzhs1995/thesis-refiner&Date)
 
 [MIT License](https://github.com/lzhs1995/thesis-refiner/blob/main/LICENSE) · © 2026 lzhs1995 and contributors

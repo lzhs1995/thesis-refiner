@@ -13,7 +13,7 @@
 
 [English](README.md) · 繁體中文
 
-[觀看示範](#demo) · [功能](#features) · [架構](#architecture) · [開始使用](#start) · [不做什麼](#boundaries) · [自我檢查](#check) · [相關專案](#related-projects)
+[觀看示範](#demo) · [功能](#features) · [架構](#architecture) · [開始使用](#start) · [不做什麼](#boundaries) · [自我檢查](#check) · [相關專案](#related-projects) · [更新紀錄](#更新紀錄) · [引用](#引用) · [Star 歷史](#star-歷史)
 
 <img src="assets/hero.svg" alt="審閱循環示意圖：01 凍結候選稿（DOCX + PDF），02 在 NotebookLM 按主題審閱，03 在本機核對文字與表格，04 對同一份凍結 PDF 複審，05 交付檔案與紀錄；以獨立對話完成兩輪完整審查" width="960">
 
@@ -229,5 +229,46 @@ Thesis Refiner 不是 GitHub fork，也沒有複製下列專案的程式碼。�
 - [Yang PPT Framework](https://github.com/lzhs1995/yang-ppt-framework)：學術框架圖與原生 PowerPoint 方框連線排版的 agent 技能。
 - [Academic LLM Wiki](https://github.com/lzhs1995/academic-llm-wiki)：多個 agent 共用的 Obsidian 研究知識庫，附引用與連結驗證器。
 - [RUC-thesisdown](https://github.com/lzhs1995/RUC-thesisdown)：人大 bookdown 論文範本規劃中，尚無範本原始碼。
+
+## 更新紀錄
+
+| 版本 | 改動 | 發布日期 |
+| --- | --- | --- |
+| main | 有界雙查詢 NotebookLM 配對控制器、可移植空間復現與普查溯源技能、全域 NLM hook 須明示授權，以及精確 SHA Codex 別名預覽/套用。 | 未發布 |
+| [2026.10.24.1](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.24.1) | 採用 MAC 0.4.67 公平檔案掃描、語意繼任預覽、釘選審閱邊界與自有 PDF／Zotero 分流。 | 2026-10-24 |
+| [2026.10.22.1](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.22.1) | 對齊 MAC 0.4.61：每位作者未審交件上限為二、不可變最終產出與工具不可用標記 `NOT_RUN`。 | 2026-10-22 |
+| [2026.10.21.1](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.21.1) | 依任務綁定主管 STANDBY 精確 SHA 消費與 MAC 0.4.59 穩定 hook 指南。 | 2026-10-21 |
+| [2026.10.20.2](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.20.2) | 文稿修訂時保留字元格式，並對齊 MAC 0.4.58 受保護投遞契約。 | 2026-10-20 |
+| [2026.10.20.1](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.20.1) | 三模式任務連續性契約（常規協作、Codex 接續與雙 Claude 同伴協調）。 | 2026-10-20 |
+| [2026.10.19.8](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.19.8) | 論文協作轉接器對齊 MAC 0.4.54 通訊契約。 | 2026-10-20 |
+| [2026.10.19.7](https://github.com/lzhs1995/thesis-refiner/releases/tag/v2026.10.19.7) | 協作指南對齊 MAC 0.4.53 與 Claude 2.1.303 版面修正。 | 2026-10-19 |
+
+完整紀錄見 [CHANGELOG.md](CHANGELOG.md)（英文）與 [Releases](https://github.com/lzhs1995/thesis-refiner/releases)。
+
+## 引用
+
+如果 thesis-refiner 對已發表的研究有幫助，請引用：
+
+```text
+Lu, R. (2026). thesis-refiner (Version 2026.10.24.1) [Computer software]. https://github.com/lzhs1995/thesis-refiner
+```
+
+```bibtex
+@software{Lu_thesis-refiner_2026,
+author = {Lu, Ruipeng},
+license = {MIT},
+month = oct,
+title = {{thesis-refiner}},
+url = {https://github.com/lzhs1995/thesis-refiner},
+version = {2026.10.24.1},
+year = {2026}
+}
+```
+
+GitHub 儲存庫側欄的「Cite this repository」按鈕會根據 [CITATION.cff](CITATION.cff) 給出相同的 APA 與 BibTeX 條目。
+
+## Star 歷史
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/thesis-refiner&type=Date)](https://star-history.com/#lzhs1995/thesis-refiner&Date)
 
 [MIT 授權](https://github.com/lzhs1995/thesis-refiner/blob/main/LICENSE) · © 2026 lzhs1995 and contributors
